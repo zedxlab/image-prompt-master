@@ -1,9 +1,11 @@
 ---
 name: image-prompt
-version: 3.0-master
+version: 3.1-master
 description: >-
   Turn an idea, a brief, or a reference image into a production-grade image prompt AND the
-  rendered image. Builds prompts on a 6-gate protocol (Intent → Subject → Composition → Text →
+  rendered image. For any real named brand it runs Gate 0 first: fetch the site, read what the
+  product actually does, sample the real wordmark and palette, write a one-screen brief — and only
+  then design. Builds prompts on a 6-gate protocol (Intent → Subject → Composition → Text →
   Style → Constraints) expanded with a 9-block design skeleton (named zones, hex palette, real
   fonts, mood, finish), routes to 13 artifact archetypes, 29 scene recipes and a 15-look style
   menu, and handles image→image edits, identity-preserving posters, and reverse-engineering a
@@ -19,6 +21,7 @@ One skill, five modes, one protocol. Prompt craft and rendering in the same pass
 
 | Mode | Trigger | You produce |
 |---|---|---|
+| **Brief** | an ad/hero/OG/email/banner for a **real named brand, site or app** | one-screen factual brief → then Generate |
 | **Generate** | "make a poster / ad / hero / logo / screenshot…" | prompt + rendered image |
 | **Prompt** | "just give me the prompt", "for Midjourney", "I'll paste it" | prompt only, per-model formatted |
 | **Edit** | a supplied image + "restyle / put me in / change the background / fix the text" | edit prompt + rendered edit, change-vs-preserve |
@@ -28,6 +31,14 @@ One skill, five modes, one protocol. Prompt craft and rendering in the same pass
 ---
 
 ## The protocol, on one page
+
+**Gate 0 first — Brief.** If the artifact advertises a **real named brand** (a domain, product,
+app, repo, shop), do not design from memory and do not design from a pasted promo alone. Fetch the
+home page, `/pricing` and `/faq`, download the `og:image` and the logo/mascot, sample the real hexes
+with PIL, then write a one-screen brief: what it actually does (quoted), real numbers, real
+wordmark casing and typeface class, real voice, the caution line, the CTA. Only after that do the
+gates below. Fictional brands skip Gate 0 entirely.
+Full procedure, brief template, logo policy and numbers discipline → `references/preflight-brief.md`.
 
 **6 gates, in this order. Structure before style — always.**
 
@@ -52,7 +63,8 @@ Full detail, consistency contracts, prose-vs-JSON and the negatives table → `r
 ## Workflow
 
 1. **Parse the ask** into: artifact, subject/brand, style hint, aspect, mode (generate vs prompt vs
-   edit vs reverse). Brand implied but unnamed → invent a fictional one.
+   edit vs reverse). **Real brand or URL present → Gate 0: fetch, brief, save to
+   `briefs/<brand>-brief.md`.** Brand implied but unnamed → invent a fictional one.
 2. **Route** the archetype (`references/protocol.md` router): 13 archetypes → a `templates.md`
    section and/or a `recipes.md` number. Specific scene → recipe. Generic type → template.
    Ambiguous → the richest layout, and say so.
@@ -74,12 +86,17 @@ correct it. Ask **at most one** question, and only when the idea has no discerni
 two genuinely different deliverables are both plausible ("logo mark or full poster?"). Use
 `ask_user` for real forks, never for permission to start.
 
+**Except one thing, never inferred:** a real brand's facts. Wordmark casing, palette, plan numbers,
+CTA and cautions come from the fetched page, not from the prompt text you were handed. Guessing
+those is not an inference, it is a false ad — see `references/preflight-brief.md`.
+
 ---
 
 ## Load on demand — don't dump the library into context
 
 | Need | Read |
 |---|---|
+| **real brand / URL in the ask — fetch, brief, logo policy** | `references/preflight-brief.md` |
 | gates, router, consistency, negatives | `references/protocol.md` |
 | 13 archetype templates (prose + JSON + top traps) | `references/templates.md` |
 | 29 opinionated scene recipes | `references/recipes.md` |
@@ -116,6 +133,9 @@ two genuinely different deliverables are both plausible ("logo mark or full post
    the photo.
 9. **No empty stacking** — "masterpiece, best quality, ultra HD, trending on artstation" adds noise,
    not control. Cut it.
+10. **Real brand = fetched brand.** Wordmark, palette, numbers, CTA and caution line are copied from
+    Gate 0's brief, not from memory. A creative that breaks the brief is a re-do, however good it
+    looks.
 
 ## Text discipline — the #1 failure mode
 
