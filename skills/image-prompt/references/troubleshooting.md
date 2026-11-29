@@ -121,3 +121,20 @@ Run this after every generation — eyes on the file, not the prompt.
 
 If a region must stay pixel-identical across edits, composite the approved edit back into the
 original instead of re-rolling the whole frame.
+
+## A colour swatch strip appears along the bottom
+
+**Symptom:** five or six flat rectangles of your hexes sit under the artwork, like a brand board.
+**Cause:** the palette was written as a per-element list of hexes with no instruction that the hexes
+are instructions, not objects. The model resolved "these are the colours" as "show these colours".
+**Fix:** write the palette as jobs, never as samples — *"board cream for the mount, brass on the collar
+only"* — and add `no colour swatch strip, no palette chips, no colour bar` to the negatives.
+
+## Nav labels, buttons or tags come back invented
+
+**Symptom:** an app screen grows "Brew / Guides / Profile" that you never quoted.
+**Cause:** the brief described a *region* ("three nav items") without quoting its strings. Anything
+described but not quoted gets written by the model.
+**Fix:** every visible label gets quoted, even the boring ones. If a region should carry no text, say
+*"three blank nav marks, no letters"*. Add `no repeated strings` too — models reuse a quoted CTA for
+the link that sits beside it.
