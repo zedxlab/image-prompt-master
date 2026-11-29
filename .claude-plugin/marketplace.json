@@ -6,14 +6,14 @@
   },
   "metadata": {
     "description": "Image prompt engineering skills for Claude Code",
-    "version": "4.4.0"
+    "version": "4.5.0"
   },
   "plugins": [
     {
       "name": "image-prompt",
       "source": "./",
       "description": "Six-gate image prompt protocol with six genre playbooks and a Gate 0 brand pre-flight brief.",
-      "version": "4.4.0",
+      "version": "4.5.0",
       "license": "MIT",
       "keywords": ["image-generation", "prompt-engineering", "poster", "advertising"]
     }

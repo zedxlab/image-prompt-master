@@ -69,20 +69,21 @@ ENRICH = {
     "monochrome": "one ink on one substrate, tone built from dot size not from transparency",
 }
 
-TYPE_BY_GENRE = {
-    "gig": ("ultra-condensed grotesque, −3% tracking", "monospace label, caps +14%"),
-    "festival": ("ultra-condensed grotesque, −3% tracking", "monospace label, caps +14%"),
-    "luxury": ("Didone display, −2% tracking", "neutral grotesque, caps +16%"),
-    "perfume": ("Didone display, −2% tracking", "neutral grotesque, caps +16%"),
-    "food": ("heavy slab display", "neutral grotesque, body 0 tracking"),
-    "restaurant": ("heavy slab display", "neutral grotesque, body 0 tracking"),
-    "editorial": ("text face itself at display size", "same family, body 0 tracking"),
-    "book": ("text face at display size", "same family, body 0"),
-    "product": ("neutral grotesque medium, −1% tracking", "same family, regular"),
-    "app": ("one grotesque, weights only", "same family, no second voice"),
-    "ui": ("one grotesque, weights only", "same family, no second voice"),
-    "brutalist": ("one grotesque, 2 weights, max size", "same family, caps +10%"),
-    "swiss": ("grotesque, one weight, scale hierarchy", "same family, body 0"),
+# genre -> (combo number, display, deck, label, contrast axis)   see references/type-system.md §2
+COMBOS = {
+    "gig":       (2, "ultra-condensed grotesque, −3% tracking", "monospace label, caps +14%", "monospace credit line, caps +14%", "width vs width"),
+    "festival":  (2, "ultra-condensed grotesque, −3% tracking", "monospace label, caps +14%", "monospace credit line, caps +14%", "width vs width"),
+    "luxury":    (1, "Didone display, −2.5% tracking", "neutral grotesque deck, 0", "grotesque caps label, +16%", "serif vs sans"),
+    "perfume":   (1, "Didone display, −2.5% tracking", "neutral grotesque deck, 0", "grotesque caps label, +16%", "serif vs sans"),
+    "food":      (3, "heavy slab display, −2% tracking", "grotesque body, 0", "mono tabular numerals, +4%", "slab vs sans"),
+    "restaurant":(3, "heavy slab display, −2% tracking", "grotesque body, 0", "mono tabular numerals, +4%", "slab vs sans"),
+    "editorial": (4, "transitional serif display, +2%", "same serif, sentence case, 0", "small-caps serif, +12%", "case vs case"),
+    "book":      (4, "transitional serif display, +2%", "same serif, sentence case, 0", "small-caps serif, +12%", "case vs case"),
+    "product":   (7, "geometric sans display, −1.5%", "grotesque body, 0", "slab label, caps +12%", "shape vs shape"),
+    "app":       (12, "grotesque display, 700, −2%", "grotesque body, 400, 0", "mono data label, +10%", "sans vs mono"),
+    "ui":        (12, "grotesque display, 700, −2%", "grotesque body, 400, 0", "mono data label, +10%", "sans vs mono"),
+    "brutalist": (6, "black grotesque display, −3%", "extended grotesque deck, +4%", "extended caps label, +10%", "density vs width"),
+    "swiss":     (6, "black grotesque display, −3%", "extended grotesque deck, +4%", "extended caps label, +10%", "density vs width"),
 }
 
 HIGHLIGHT = {
@@ -236,7 +237,7 @@ def build(prompt, register=None):
     elems = [e.strip() for e in topic["elements"] if e.strip()][:n]
     short = max(0, n - len(elems))
     gens = pick_genre(keys, prompt)
-    disp, txt = TYPE_BY_GENRE.get(gens, TYPE_BY_GENRE["product"])
+    cno, disp, deck, label, axis = COMBOS.get(gens, COMBOS["product"])
     hl = HIGHLIGHT.get(gens, HIGHLIGHT["editorial"])
     seen_kw, mods = set(), []
     for k in sum(keys.values(), []):
@@ -252,7 +253,7 @@ def build(prompt, register=None):
     return {"prompt": prompt, "keywords": keys, "topic": topic["label"], "topic_score": score,
             "register": reg, "elements": elems, "furniture": [f.strip() for f in topic["furniture"]][:3],
             "flaw": topic["flaw"][0].strip(), "modifications": mods, "genre": gens,
-            "display": disp, "text": txt, "highlight": hl, "strings": strings_ledger(prompt),
+            "combo": cno, "display": disp, "deck": deck, "label": label, "axis": axis, "highlight": hl, "strings": strings_ledger(prompt),
             "negatives": negs, "count": n, "short": short}
 
 
@@ -301,10 +302,11 @@ def render(b, refs):
         L.append(f"vocabulary gave {len(b['elements'])}; fill the remaining {b['short']} with **material, texture, "
                  f"shadow or furniture** — never with copy.")
     L.append("")
-    L.append("## type system")
+    L.append(f"## type combo #{b['combo']} — {b['axis']}  (never one family unless you can defend it)")
     L.append(f"- display: {b['display']}")
-    L.append(f"- text: {b['text']}")
-    L.append("- three sizes only, 1.5× ladder; display tracking −2…−3.5%, caps +6…+12%, body 0")
+    L.append(f"- deck: {b['deck']}")
+    L.append(f"- label: {b['label']}")
+    L.append("- roles must differ in family AND weight AND case — if two roles look like one face at two sizes, the combo has collapsed")
     L.append(f"## highlight: **{b['highlight']}** — one primary, at most two secondary, nothing else")
     L.append("")
     L.append(f"## strings ({len(b['strings'])})")

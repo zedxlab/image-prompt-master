@@ -91,8 +91,10 @@ Concretely:
   detail), never against it with irony or concept. Asked for "a cute cat" and delivering a contemptuous
   editorial portrait is a miss, however well made. Test: read your prompt back and name its affect; if it
   isn't the human's word, rewrite before rendering.
-- **Fix type and highlight before writing.** Two families (display + text), three sizes, tracking tightening with size;
-  exactly one highlight from the ladder (scale jump → accent → isolation → weight → rule → spot finish). `skills/image-prompt/references/type-system.md`
+- **Commit to a type combo, not a font.** Two or three families in named roles (display · deck · body · label · accent)
+  with a named contrast axis — pick a numbered combo from `skills/image-prompt/references/type-system.md` §2. One family
+  across the artefact needs a written reason. Two roles may not share family, weight and case. Exactly one highlight from
+  the ladder (scale jump → accent → isolation → weight → rule → spot finish).
 - **Run intake on loose briefs.** `python3 scripts/intake.py "<prompt>" --refs 3` keeps the keywords, modifies them into
   rendering instructions, picks register + elements + type + highlight, and returns local reference images. Never write the
   element list with numbers — the model prints the numerals.

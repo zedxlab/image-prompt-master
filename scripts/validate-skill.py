@@ -153,9 +153,11 @@ def main(root="."):
             ("references/detail-budget.md", "## 3 · Element vocabulary", "detail-budget: per-topic vocabulary"),
             ("references/detail-budget.md", "Detail budget: the", "detail-budget: closing budget line"),
             ("SKILL.md", "Declare the detail budget", "law 14 present in SKILL.md"),
-            ("SKILL.md", "Decide the type system and the highlight", "law 15 present in SKILL.md"),
+            ("SKILL.md", "Commit to a type combo", "law 15 present in SKILL.md"),
             ("SKILL.md", "Intake before writing", "law 16 present in SKILL.md"),
-            ("references/type-system.md", "## 2 · The highlight ladder", "type-system: highlight ladder"),
+            ("references/type-system.md", "## 2 · Twelve combos", "type-system: combo table"),
+            ("references/type-system.md", "The contrast test", "type-system: contrast test"),
+            ("references/type-system.md", "## 5 · The highlight ladder", "type-system: highlight ladder"),
             ("references/type-system.md", "Tracking by size", "type-system: tracking table"),
             ("references/detail-budget.md", "Never number the list", "detail-budget: no numbered lists"),
         ]

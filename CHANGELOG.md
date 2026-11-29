@@ -6,6 +6,22 @@ frontmatter disagree.
 
 ---
 
+## 4.5.0 — 2026-11-29 · type combos
+
+The old rule said "two families, and one is fine for UI/editorial", which in practice produced one grotesque at four
+sizes across a whole shelf of work. That is not typography, it is a wireframe with words.
+
+- **Twelve numbered combos** in `references/type-system.md` §2, each with its contrast axis, what it signals, and what
+  it is for — Didone × grotesque, condensed × mono, slab × grotesque × tabular, serif × small-caps, hairline × typewriter,
+  black × extended, geometric × slab, humanist × old-style, high-contrast × tracked mono, hand-lettered × grotesque,
+  grotesque × italic accent, and the three-family broadsheet combo.
+- **Five roles** (display · deck · body · label · accent) with size and tracking per role, and a role map for each artefact.
+- **The contrast test:** two roles may not share family *and* weight *and* case. A combo that collapses into one face at
+  several sizes is a defect.
+- **One family now needs a written reason** — and then all five levers (weight, case, size, tracking, colour) must be used.
+- `scripts/intake.py` returns a combo number, the three families and the axis; **law 15** and `AGENTS.md` rewritten;
+  validator 57/57.
+
 ## 4.4.0 — 2026-11-29 · intake, type system, highlight ladder
 
 - **`scripts/intake.py`** — a loose prompt goes in; out comes the same keywords the user used, each one modified

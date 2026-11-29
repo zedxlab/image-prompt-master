@@ -1,80 +1,140 @@
-# Type system and highlight ladder
+# Type system — combos, not a font
 
-Two rules that decide whether a correct image looks designed or looks like a placeholder with words on it.
-Neither costs a token of extra prompting if you decide them before writing.
+**The law: every image commits to a type combo — two or three families filling named roles, with a contrast axis
+you can point at.** One family across the whole artefact is a decision that needs a written reason; it is never
+the default. "One grotesque, weights only" is what a wireframe does, not what a poster does.
 
 ---
 
-## 1 · Font system — two families, three sizes, one voice
+## 1 · Roles, not fonts
 
-**Never more than two type families.** Each gets a job, not a mood.
+Five roles. Fill at least three on any artifact that carries words.
 
-| job | what it must do | safe defaults by genre |
-|---|---|---|
-| **display** | carry the one big idea; seen at 3 m | condensed grotesque · Didone · ultra-condensed sans · hand-cut serif |
-| **text** | be read at 40 cm | transitional serif · humanist sans · slab |
-| **label** (optional) | be small without being cute | monospace · small caps of the text face |
+| role | job | typical size | tracking | case |
+|---|---|---|---|---|
+| **display** | the one idea, read at 3 m | 8–34% of frame height | −2 to −3.5% | caps or sentence |
+| **deck** | the sentence under the idea | 2.5–4% | 0 to −0.5% | sentence |
+| **body / detail** | facts, prices, hours, specs | 1.2–2% | 0 | sentence or caps |
+| **label** | the small print of the machine: units, dates, folios | 0.9–1.5% | +10 to +18% | caps |
+| **accent** | one word, one figure, one numeral — never a paragraph | 1.5–8% | varies | italic, script or contrast weight |
 
-| genre | display | text | why |
-|---|---|---|---|
-| gig / festival poster | ultra-condensed grotesque | monospace label | the name is the artwork; the details are data |
-| luxury / cosmetic | Didone (high contrast) | neutral grotesque, wide tracking | contrast reads as expense |
-| food / heritage | heavy slab or transitional serif | grotesque | weight reads as appetite, not elegance |
-| editorial / book | the text face itself, larger | same family | one family is the mark of an editor |
-| product / spec | neutral grotesque, medium | same, regular | the object is the hero, not the type |
-| UI / app | one grotesque, weights only | same | a second family in a UI is a bug |
-| brutalist / swiss | one grotesque, 2 weights, huge | same | structure is the texture |
+**The contrast test.** Any two roles may not share family *and* weight *and* case. If two roles look like the
+same type at two sizes, the combo has collapsed — that is the "AI look" in typography.
 
-**The size ladder.** Three visible sizes, ratio 1.5× (display → subhead → body), never 1.05×
-(nobody can see a hierarchy that small) and never 6× (that is a second image).
+---
 
-**Tracking by size** — bigger type, tighter:
+## 2 · Twelve combos, what each one buys
+
+Pick one from this table, name it in the delivery note, then write it into the prompt.
+
+| # | combo | axis | signals | use for |
+|---|---|---|---|---|
+| 1 | **Didone display × neutral grotesque** | serif↔sans, hairline↔uniform | expense, patience | perfume, jewellery, hotel |
+| 2 | **Ultra-condensed grotesque × monospace label** | width↔width, rhythm | urgency, machinery, print | gig & festival posters |
+| 3 | **Heavy slab × grotesque body × mono numerals** | slab↔sans | appetite, honesty, labour | food, menus, breweries |
+| 4 | **Transitional serif × small-caps serif** (two cuts of one family, two cases) | case↔case, size | editor's hand | literary covers, essays |
+| 5 | **Hairline serif display × typewriter mono** | serif↔mono, weight | archive, evidence | reportage, documentary |
+| 6 | **Black grotesque × extended grotesque** | density↔width | noise, protest, volume | brutalist posters, music |
+| 7 | **Geometric sans × slab label** | shape↔shape | system, modernity | product, tech packaging |
+| 8 | **Humanist sans × old-style serif** | human↔human | calm authority | institutions, museums, health |
+| 9 | **High-contrast serif × uppercase mono with wide tracking** | serif↔mono, tracking | engineered luxury | watches, audio, tools |
+| 10 | **Hand-lettered display × grotesque body** | hand↔machine | craft, a person made this | bakeries, craft, local retail |
+| 11 | **Display grotesque × serif italic accent** | roman↔italic | a voice interrupting itself | editorial ads, fashion |
+| 12 | **Sans display × mono data × serif pull-quote** (three families) | three axes at once | dense, considered, print | broadsheets, long-form ads, infographics |
+
+**Rules that hold across all twelve**
+
+- Three families is the ceiling. A fourth is not a combo, it is a collage.
+- Never pair two faces from the same sub-family (two Didones, two monos, two condensed grotesques) — that is one
+  family wearing a hat.
+- The accent role is **one string**, never a line of copy. A script line under every headline is a tell.
+- Numerals: tabular in any column, lining in prices, never old-style numerals in a price or a date.
+- Two of the three roles may be related; the third must be **foreign** — that foreignness is the design.
+
+---
+
+## 3 · Where the combo lives in the frame
+
+Assign a role to every text zone before writing the prompt. Example, a gig poster:
+
+| zone | role | family | size | tracking |
+|---|---|---|---|---|
+| act name, upper left | display | condensed grotesque | 13% | −3% |
+| date + venue | label | mono | 2% | +14% |
+| door time, bottom right | label | mono | 1.3% | +14% |
+| credit line | body | grotesque | 1.1% | 0 |
+
+Example, a menu card:
+
+| zone | role | family | size | tracking |
+|---|---|---|---|---|
+| stall name | display | heavy slab | 7.5% | −2% |
+| item names | body | grotesque | 2.4% | 0 |
+| prices | accent | mono, tabular | 2.8% | +4% |
+| address line | label | grotesque caps | 1.2% | +12% |
+
+---
+
+## 4 · Hierarchy and the highlight
+
+The highlight ladder (`## 5`) still picks what the eye hits first. Type amplifies it, never competes with it:
+a scale jump of **≥2.5×** between display and deck, one alignment axis per artifact, and the accent role placed
+**once**. No outline-plus-fill on one word, no gradient inside a letterform, no shadow on type.
+
+---
+
+## 5 · The highlight ladder — one primary, at most two secondary
+
+1. **Scale jump** — hero at ≥2.5× the next element. Strongest, works at thumbnail size.
+2. **Colour role** — the accent appears only on the hero; twice and it stops being a highlight.
+3. **Isolation** — negative space drawn as a ring, 2× the hero's margins.
+4. **Weight contrast** — one element at maximum density, everything falling away.
+5. **A rule or a box** — confirms a highlight, never creates one.
+6. **Spot finish** — foil, varnish, gloss on matte. Print-true mockups only.
+
+**Banned combinations:** glow + badge + arrow + underline on one element · two accents competing · a highlight on
+more than one element · a highlight on an unproven claim · a hero at the crossing of two centred axes.
+
+**The 1-second test.** Blur the image mentally. If you cannot name the single hero shape, the ladder was not applied.
+
+---
+
+## 6 · When one family is allowed
+
+Only with a written reason, and only with the full ladder inside that family: weight, case, size, tracking, and
+colour — all five used deliberately.
+
+| allowed | reason |
+|---|---|
+| UI / app screens | a second family in a UI is a bug; weight + case must carry the hierarchy |
+| specimens and technical sheets | the grid is the design; type stays neutral |
+| a one-word poster | there is nothing to contrast with — but then the word must be the artwork |
+
+Everything else: **combo, or say why not.**
+
+---
+
+## 7 · Order of decisions (supersedes the old two-family rule)
+
+1. **register** (detail budget) → 2. **hero** → 3. **highlight technique** → 4. **combo, by number from §2**
+→ 5. **role map** (§3): which zone takes which role, size and tracking → 6. **elements** from the topic vocabulary
+→ 7. **strings**, quoted once each → 8. **negatives**.
+
+If the prompt does not name a combo number, two families by name, and a tracking per role, the model chooses — and it
+will choose one tracked-caps eyebrow, one coloured word, and one font for everything.
+
+---
+
+## 8 · Tracking by size — bigger type, tighter
 
 | size | tracking |
 |---|---|
 | display, > 8% of frame height | −2% to −3.5% |
-| subhead | −0.5% to 0 |
+| deck | −0.5% to 0 |
 | body | 0 |
+| accents and prices | +2% to +6% |
 | all caps, any size | +6% to +12% |
-| small caps label | +12% to +18% |
+| small caps or mono label | +10% to +18% |
 
-**Hard rules.** Measure 45–75 characters for any body copy. Numerals tabular in tables, old-style never in
-a price. One alignment axis per artefact — ragged-right or centred, not both. No artificial bold, no
-outline-plus-fill on the same word, no drop shadow on type, no gradient inside a letterform.
-
----
-
-## 2 · The highlight ladder — one primary, at most two secondary
-
-Every image has exactly **one** thing the eye should hit first. In order of strength, use the
-highest one available and stop:
-
-1. **Scale jump** — the hero at ≥2.5× the next element. Strongest, free, works at thumbnail size.
-2. **Colour role** — the accent colour appears *only* on the hero. The moment it appears twice it stops being a highlight.
-3. **Isolation** — negative space drawn as a ring around the hero; 2× the hero's margins.
-4. **Weight contrast** — one element at maximum weight or density, everything else falling away.
-5. **A rule or a box** — a hairline, a plinth line, a frame. Weakest; use to *confirm* a highlight, never to create one.
-6. **Spot finish** — foil, varnish, gloss on matte. Only in print-true mockups, only if the brief says print.
-
-**Banned combinations** (each one is a tell that a machine made it):
-
-- glow **and** badge **and** arrow **and** underline on the same element
-- two accent colours competing for hero
-- a highlight on more than one element per image
-- a highlight that is also a claim ("best", "no.1") — highlighting an unproven claim is worse than hiding it
-- a hero that sits at the crossing of two centred axes with symmetry on all four sides
-
-**The 1-second test.** Blur the image mentally. If you cannot say which single shape is the hero, the
-ladder was not applied.
-
----
-
-## 3 · Order of decisions
-
-1. **register** (detail budget) → 2. **hero** (what the ladder acts on) → 3. **highlight technique**
-→ 4. **type families** (display + text, from the genre table) → 5. **size ladder and tracking**
-→ 6. elements from the topic vocabulary → 7. strings → 8. negatives.
-
-Type and highlight are decided **before** the prompt is written, and stated inside it. If the prompt does
-not name a family, a tracking, and one highlight technique, the model chooses — and it will choose a
-tracked-caps eyebrow over a heading, a coloured word inside a sentence, and a glow.
+Measure 45–75 characters for any body copy. Tabular numerals in columns, lining numerals in prices, never old-style
+in a price or a date. One alignment axis per artefact — ragged-right or centred, not both.

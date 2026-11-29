@@ -5,7 +5,7 @@ license: MIT
 compatibility: Needs an image-generation tool (a built-in image tool or an HTTP endpoint that accepts a prompt string) plus web fetch for Gate 0 on real brands; corpus search needs Python 3.
 metadata:
   author: zedxlab
-  version: "4.4.0"
+  version: "4.5.0"
   homepage: https://github.com/zedxlab/image-prompt-master
 allowed-tools: Read Write Edit Bash WebFetch WebSearch
 ---
@@ -202,10 +202,12 @@ Full table, with what each gate protects: `references/protocol.md` § Tiers.
     (bokeh, badges, taglines), and eighteen negatives leave six things. One hero only, 35–55% of frame.
     `sparse` requires a written reason. Close every prompt with *"Detail budget: the N elements listed
     above, nothing else added."* Vocabulary per topic: `references/detail-budget.md`.
-15. **Decide the type system and the highlight before you write.** Two type families with jobs, three sizes on a
-    1.5× ladder, tracking that tightens as size grows. Exactly one highlight, chosen from the ladder — scale jump,
-    accent colour, isolation, weight contrast, rule, spot finish — never two techniques on one element and never a
-    second accent. `references/type-system.md`.
+15. **Commit to a type combo, and to one highlight.** Two or three families in named roles with a contrast axis
+    you can point at — pick a numbered combo from `references/type-system.md` §2 and map every text zone to a role
+    (display · deck · body · label · accent). One family across the whole artefact needs a written reason. Two roles
+    may never share family *and* weight *and* case: that is the AI look in typography. Exactly one highlight from the
+    ladder — scale jump, accent colour, isolation, weight contrast, rule, spot finish — never two techniques on one
+    element, never a second accent.
 16. **Intake before writing.** If the brief arrives as a loose prompt, run `bash scripts/intake.py "<prompt>" --refs 3` first: it keeps the
     user's keywords, modifies each into a rendering instruction, picks the register and the element vocabulary,
     names the type system and the highlight, and returns related local images from `references/ref-index.json`
