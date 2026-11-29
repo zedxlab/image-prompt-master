@@ -5,7 +5,7 @@ license: MIT
 compatibility: Needs an image-generation tool (a built-in image tool or an HTTP endpoint that accepts a prompt string) plus web fetch for Gate 0 on real brands; corpus search needs Python 3.
 metadata:
   author: zedxlab
-  version: "4.3.0"
+  version: "4.4.0"
   homepage: https://github.com/zedxlab/image-prompt-master
 allowed-tools: Read Write Edit Bash WebFetch WebSearch
 ---
@@ -129,6 +129,8 @@ three *sections* with line numbers. `--list` prints the index. Cheaper than read
 | **the carrier, the ink budget, one-ink discipline** | `references/poster-master.md` §9–10 |
 | **turn an ordinary prompt into an extraordinary one** | `references/escalation.md` |
 | **how many elements, and which ones — per topic** | `references/detail-budget.md` |
+| **type, tracking, and what the eye hits first** | `references/type-system.md` |
+| **a loose prompt in, a shaped brief + reference images out** | `bash scripts/intake.py "<prompt>" --refs 3` |
 | genre playbook: ad / poster / website ad / fashion / casual / realistic | `references/category-playbooks.md` |
 | gates, router, consistency, negatives | `references/protocol.md` |
 | 13 archetype templates (prose + JSON + top traps) | `references/templates.md` |
@@ -200,6 +202,14 @@ Full table, with what each gate protects: `references/protocol.md` § Tiers.
     (bokeh, badges, taglines), and eighteen negatives leave six things. One hero only, 35–55% of frame.
     `sparse` requires a written reason. Close every prompt with *"Detail budget: the N elements listed
     above, nothing else added."* Vocabulary per topic: `references/detail-budget.md`.
+15. **Decide the type system and the highlight before you write.** Two type families with jobs, three sizes on a
+    1.5× ladder, tracking that tightens as size grows. Exactly one highlight, chosen from the ladder — scale jump,
+    accent colour, isolation, weight contrast, rule, spot finish — never two techniques on one element and never a
+    second accent. `references/type-system.md`.
+16. **Intake before writing.** If the brief arrives as a loose prompt, run `bash scripts/intake.py "<prompt>" --refs 3` first: it keeps the
+    user's keywords, modifies each into a rendering instruction, picks the register and the element vocabulary,
+    names the type system and the highlight, and returns related local images from `references/ref-index.json`
+    to pass as conditioning. Never renumber that element list — numerals get printed as content.
 13. **No claim without evidence.** Before writing ad copy, list each claim with the proof on file and
     tier it *proven / soft / banned*. A banned claim leaves the brief — it is not softened in the
     prompt. Missing data is labelled as an assumption in the delivery note, never invented.

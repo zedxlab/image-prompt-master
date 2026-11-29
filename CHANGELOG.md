@@ -6,6 +6,20 @@ frontmatter disagree.
 
 ---
 
+## 4.4.0 — 2026-11-29 · intake, type system, highlight ladder
+
+- **`scripts/intake.py`** — a loose prompt goes in; out comes the same keywords the user used, each one modified
+  into a rendering instruction, plus register, element vocabulary for the nearest topic, type system, one highlight
+  technique, the strings ledger, the negatives, and related reference images scored from a local index.
+- **`scripts/build-ref-index.py`** — tags local images from filename + sidecar, writes `references/ref-index.json`
+  (157 images, 229 tags). No embeddings: a token index you can read is worth more than a vector you cannot.
+- **`references/type-system.md`** — two families with jobs, three sizes on a 1.5× ladder, tracking that tightens as
+  size grows, and the highlight ladder with its banned combinations.
+- **Laws 15 and 16** in `SKILL.md`, mirrored in `AGENTS.md`. Validator 57/57.
+- **Measured failure, folded back in:** a 16-element budget written as `(1)…(16)` came back printed with sixteen
+  numbered badges, and a "max size" title came back rotated 90°. Element lists are now unnumbered and the anti-number
+  negative is standard. The fix was re-rendered in the same session and passed.
+
 ## 4.3.0 — 2026-11-29 · the detail budget
 
 A measured failure, not a hunch. Four briefs were run twice — once as a one-line prompt, once through

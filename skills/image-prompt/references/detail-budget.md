@@ -39,6 +39,11 @@ End every prompt with one line that closes the frame:
 That sentence does two jobs: it tells the model the list is complete, and it tells you, later, whether
 the render added something you did not ask for.
 
+**Never number the list.** Measured failure: a 16-element budget written as `(1) … (16)` came back as a
+poster with **sixteen brown numbered badges printed on it** — the numerals were read as content, not as
+structure. Write the elements as an unnumbered run of clauses, and add `no numerals, no callout badges,
+no reference marks` to the negatives whenever the budget is long.
+
 ---
 
 ## 3 · Element vocabulary — what to actually put in the frame, per topic

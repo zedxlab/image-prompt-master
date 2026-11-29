@@ -1,0 +1,1275 @@
+[
+{
+"path": "/home/user/images/01-kolkata-city-poster.png",
+"tags": [
+"city",
+"kolkata",
+"poster"
+]
+},
+{
+"path": "/home/user/images/02-darjeeling-travel-poster.png",
+"tags": [
+"darjeeling",
+"poster",
+"travel"
+]
+},
+{
+"path": "/home/user/images/03-portrait-film.png",
+"tags": [
+"film",
+"portrait"
+]
+},
+{
+"path": "/home/user/images/04-coffee-ad.png",
+"tags": [
+"coffee"
+]
+},
+{
+"path": "/home/user/images/05-game-screenshot.png",
+"tags": [
+"game",
+"screenshot"
+]
+},
+{
+"path": "/home/user/images/06-tram-infographic.png",
+"tags": [
+"infographic",
+"tram"
+]
+},
+{
+"path": "/home/user/images/07-logo-mudra.png",
+"tags": [
+"logo",
+"mudra"
+]
+},
+{
+"path": "/home/user/images/08-ink-double-exposure.png",
+"tags": [
+"double",
+"exposure",
+"ink"
+]
+},
+{
+"path": "/home/user/images/09-character-sheet.png",
+"tags": [
+"character",
+"sheet"
+]
+},
+{
+"path": "/home/user/images/10-landing-hero.png",
+"tags": [
+"hero",
+"landing"
+]
+},
+{
+"path": "/home/user/images/ads/01-sona-chocolate.png",
+"tags": [
+"ads",
+"chocolate",
+"sona"
+]
+},
+{
+"path": "/home/user/images/ads/02-attar-no7.png",
+"tags": [
+"ads",
+"attar",
+"no7"
+]
+},
+{
+"path": "/home/user/images/ads/03-stride-sneaker.png",
+"tags": [
+"ads",
+"sneaker",
+"stride"
+]
+},
+{
+"path": "/home/user/images/ads/04-solara-sunscreen.png",
+"tags": [
+"ads",
+"solara",
+"sunscreen"
+]
+},
+{
+"path": "/home/user/images/ads/05-chaibreak-billboard.png",
+"tags": [
+"ads",
+"billboard",
+"chaibreak"
+]
+},
+{
+"path": "/home/user/images/ads/06-bookfair-poster.png",
+"tags": [
+"ads",
+"bookfair",
+"poster"
+]
+},
+{
+"path": "/home/user/images/api/01-alpine-lake.jpg",
+"tags": [
+"alpine",
+"api",
+"lake"
+]
+},
+{
+"path": "/home/user/images/api/02-masala-chai.jpg",
+"tags": [
+"api",
+"chai",
+"masala"
+]
+},
+{
+"path": "/home/user/images/api/03-potter-portrait.jpg",
+"tags": [
+"api",
+"portrait",
+"potter"
+]
+},
+{
+"path": "/home/user/images/api/04-brutalist-library.jpg",
+"tags": [
+"api",
+"brutalist",
+"library"
+]
+},
+{
+"path": "/home/user/images/api/05-fern-macro.jpg",
+"tags": [
+"api",
+"fern",
+"macro"
+]
+},
+{
+"path": "/home/user/images/api/06-elephant-dawn.jpg",
+"tags": [
+"api",
+"dawn",
+"elephant"
+]
+},
+{
+"path": "/home/user/images/api/07-minimal-composition.jpg",
+"tags": [
+"api",
+"composition",
+"minimal"
+]
+},
+{
+"path": "/home/user/images/api/07-minimal-v2.jpg",
+"tags": [
+"api",
+"minimal"
+]
+},
+{
+"path": "/home/user/images/api/08-tram-watercolour-v2.jpg",
+"tags": [
+"api",
+"tram",
+"watercolour"
+]
+},
+{
+"path": "/home/user/images/api/08-tram-watercolour.jpg",
+"tags": [
+"api",
+"tram",
+"watercolour"
+]
+},
+{
+"path": "/home/user/images/api/09-perfume-product.jpg",
+"tags": [
+"api",
+"perfume",
+"product"
+]
+},
+{
+"path": "/home/user/images/api/10-jellyfish.jpg",
+"tags": [
+"api",
+"jellyfish"
+]
+},
+{
+"path": "/home/user/images/api/11-salt-pans.jpg",
+"tags": [
+"api",
+"pans",
+"salt"
+]
+},
+{
+"path": "/home/user/images/api/12-dutch-still-life.jpg",
+"tags": [
+"api",
+"dutch",
+"life",
+"still"
+]
+},
+{
+"path": "/home/user/images/api/13-sari-fashion.jpg",
+"tags": [
+"api",
+"fashion",
+"sari"
+]
+},
+{
+"path": "/home/user/images/api/14-tiger-monsoon.jpg",
+"tags": [
+"api",
+"monsoon",
+"tiger"
+]
+},
+{
+"path": "/home/user/images/api/15-ryokan-room.jpg",
+"tags": [
+"api",
+"room",
+"ryokan"
+]
+},
+{
+"path": "/home/user/images/api/16-clay-cat-barista.jpg",
+"tags": [
+"api",
+"barista",
+"cat",
+"clay"
+]
+},
+{
+"path": "/home/user/images/api/17-boxer-hands.jpg",
+"tags": [
+"api",
+"boxer",
+"hands"
+]
+},
+{
+"path": "/home/user/images/api/18-milkyway-monastery.jpg",
+"tags": [
+"api",
+"milkyway",
+"monastery"
+]
+},
+{
+"path": "/home/user/images/api/19-seventies-photo.jpg",
+"tags": [
+"api",
+"photo",
+"seventies"
+]
+},
+{
+"path": "/home/user/images/api/20-painterly-valley.jpg",
+"tags": [
+"api",
+"painterly",
+"valley"
+]
+},
+{
+"path": "/home/user/images/cat/00-control-bare-prompt.png",
+"tags": [
+"bare",
+"cat",
+"control",
+"prompt"
+]
+},
+{
+"path": "/home/user/images/cat/A-safe-pet-portrait.png",
+"tags": [
+"cat",
+"pet",
+"portrait",
+"safe"
+]
+},
+{
+"path": "/home/user/images/cat/B-bold-ceo-cat.png",
+"tags": [
+"bold",
+"cat",
+"ceo"
+]
+},
+{
+"path": "/home/user/images/cat/C-weird-absence.png",
+"tags": [
+"absence",
+"cat",
+"weird"
+]
+},
+{
+"path": "/home/user/images/cat/D-cute-sleeping-kitten.png",
+"tags": [
+"cat",
+"cute",
+"kitten",
+"sleeping"
+]
+},
+{
+"path": "/home/user/images/cat/E-cute-wet-doorstep.png",
+"tags": [
+"cat",
+"cute",
+"doorstep",
+"wet"
+]
+},
+{
+"path": "/home/user/images/cat/F-cute-box-kittens.png",
+"tags": [
+"box",
+"cat",
+"cute",
+"kittens"
+]
+},
+{
+"path": "/home/user/images/categories/01-ad-kalam-pen.png",
+"tags": [
+"categories",
+"kalam",
+"pen"
+]
+},
+{
+"path": "/home/user/images/categories/02-ad-ugc-fold.png",
+"tags": [
+"categories",
+"fold",
+"ugc"
+]
+},
+{
+"path": "/home/user/images/categories/03-poster-night-market.png",
+"tags": [
+"categories",
+"market",
+"night",
+"poster"
+]
+},
+{
+"path": "/home/user/images/categories/04-poster-last-letter.png",
+"tags": [
+"categories",
+"last",
+"letter",
+"poster"
+]
+},
+{
+"path": "/home/user/images/categories/05-website-plotwise.png",
+"tags": [
+"categories",
+"plotwise",
+"website"
+]
+},
+{
+"path": "/home/user/images/categories/06-website-khata-app.png",
+"tags": [
+"app",
+"categories",
+"khata",
+"website"
+]
+},
+{
+"path": "/home/user/images/categories/07-fashion-monsoon-flash.png",
+"tags": [
+"categories",
+"fashion",
+"flash",
+"monsoon"
+]
+},
+{
+"path": "/home/user/images/categories/08-fashion-flatlay.png",
+"tags": [
+"categories",
+"fashion",
+"flatlay"
+]
+},
+{
+"path": "/home/user/images/categories/09-casual-cafe-morning.png",
+"tags": [
+"cafe",
+"casual",
+"categories",
+"morning"
+]
+},
+{
+"path": "/home/user/images/categories/10-realistic-macro-kettle.png",
+"tags": [
+"categories",
+"kettle",
+"macro",
+"realistic"
+]
+},
+{
+"path": "/home/user/images/dropyaar/01-minimal-banner.png",
+"tags": [
+"banner",
+"dropyaar",
+"minimal"
+]
+},
+{
+"path": "/home/user/images/dropyaar/02-telegram-card.png",
+"tags": [
+"card",
+"dropyaar",
+"telegram"
+]
+},
+{
+"path": "/home/user/images/dropyaar/03-whatsapp-square.png",
+"tags": [
+"dropyaar",
+"square",
+"whatsapp"
+]
+},
+{
+"path": "/home/user/images/dropyaar/04-instagram-hook.png",
+"tags": [
+"dropyaar",
+"hook",
+"instagram"
+]
+},
+{
+"path": "/home/user/images/dropyaar/04b-instagram-hook.png",
+"tags": [
+"04b",
+"dropyaar",
+"hook",
+"instagram"
+]
+},
+{
+"path": "/home/user/images/dropyaar/05-x-post.png",
+"tags": [
+"dropyaar",
+"post"
+]
+},
+{
+"path": "/home/user/images/dropyaar/06-thread-cover.png",
+"tags": [
+"cover",
+"dropyaar",
+"thread"
+]
+},
+{
+"path": "/home/user/images/dropyaar/07-email-header.png",
+"tags": [
+"dropyaar",
+"email",
+"header"
+]
+},
+{
+"path": "/home/user/images/dropyaar/08-hinglish-card.png",
+"tags": [
+"card",
+"dropyaar",
+"hinglish"
+]
+},
+{
+"path": "/home/user/images/dropyaar/09-professional.png",
+"tags": [
+"dropyaar",
+"professional"
+]
+},
+{
+"path": "/home/user/images/dropyaar/10-story-narrative.png",
+"tags": [
+"dropyaar",
+"narrative",
+"story"
+]
+},
+{
+"path": "/home/user/images/escalation/01-ad-terra-bottle.png",
+"tags": [
+"bottle",
+"escalation",
+"terra"
+]
+},
+{
+"path": "/home/user/images/escalation/02-ad-kaafi-coffee.png",
+"tags": [
+"coffee",
+"escalation",
+"kaafi"
+]
+},
+{
+"path": "/home/user/images/escalation/03-ad-iron-room-gym.png",
+"tags": [
+"escalation",
+"gym",
+"iron",
+"room"
+]
+},
+{
+"path": "/home/user/images/escalation/04-poster-bass-type.png",
+"tags": [
+"bass",
+"escalation",
+"poster",
+"type"
+]
+},
+{
+"path": "/home/user/images/escalation/05-poster-monsoon-sessions.png",
+"tags": [
+"escalation",
+"monsoon",
+"poster",
+"sessions"
+]
+},
+{
+"path": "/home/user/images/escalation/06-poster-paper-ghat.png",
+"tags": [
+"escalation",
+"ghat",
+"paper",
+"poster"
+]
+},
+{
+"path": "/home/user/images/fifty/01-anime-cel.png",
+"tags": [
+"anime",
+"cel",
+"fifty"
+]
+},
+{
+"path": "/home/user/images/fifty/02-portrait-conductor.png",
+"tags": [
+"conductor",
+"fifty",
+"portrait"
+]
+},
+{
+"path": "/home/user/images/fifty/03-fantasy-dragon.png",
+"tags": [
+"dragon",
+"fantasy",
+"fifty"
+]
+},
+{
+"path": "/home/user/images/fifty/04-cinematic-projectionist.png",
+"tags": [
+"cinematic",
+"fifty",
+"projectionist"
+]
+},
+{
+"path": "/home/user/images/fifty/05-3d-paper-boat.png",
+"tags": [
+"boat",
+"fifty",
+"paper"
+]
+},
+{
+"path": "/home/user/images/fifty/06-fashion-monsoon.png",
+"tags": [
+"fashion",
+"fifty",
+"monsoon"
+]
+},
+{
+"path": "/home/user/images/fifty/07-landscape-sundarbans.png",
+"tags": [
+"fifty",
+"landscape",
+"sundarbans"
+]
+},
+{
+"path": "/home/user/images/fifty/08-architecture-stepwell.png",
+"tags": [
+"architecture",
+"fifty",
+"stepwell"
+]
+},
+{
+"path": "/home/user/images/fifty/09-logo-raat.png",
+"tags": [
+"fifty",
+"logo",
+"raat"
+]
+},
+{
+"path": "/home/user/images/fifty/10-pets-junction-king.png",
+"tags": [
+"fifty",
+"junction",
+"king",
+"pets"
+]
+},
+{
+"path": "/home/user/images/fifty/11-historical-telegraph.png",
+"tags": [
+"fifty",
+"historical",
+"telegraph"
+]
+},
+{
+"path": "/home/user/images/fifty/12-product-brass-kettle.png",
+"tags": [
+"brass",
+"fifty",
+"kettle",
+"product"
+]
+},
+{
+"path": "/home/user/images/fifty/13-tattoo-flash-sheet.png",
+"tags": [
+"fifty",
+"flash",
+"sheet",
+"tattoo"
+]
+},
+{
+"path": "/home/user/images/fifty/14-game-hud-flooded-city.png",
+"tags": [
+"city",
+"fifty",
+"flooded",
+"game",
+"hud"
+]
+},
+{
+"path": "/home/user/images/fifty/15-meme-quick-call.png",
+"tags": [
+"call",
+"fifty",
+"meme",
+"quick"
+]
+},
+{
+"path": "/home/user/images/fifty/16-food-puchka.png",
+"tags": [
+"fifty",
+"food",
+"puchka"
+]
+},
+{
+"path": "/home/user/images/fifty/17-darkfantasy-lighthouse.png",
+"tags": [
+"darkfantasy",
+"fifty",
+"lighthouse"
+]
+},
+{
+"path": "/home/user/images/fifty/18-minimal-one-line.png",
+"tags": [
+"fifty",
+"line",
+"minimal",
+"one"
+]
+},
+{
+"path": "/home/user/images/fifty/19-3dtype-home-salt.png",
+"tags": [
+"3dtype",
+"fifty",
+"home",
+"salt"
+]
+},
+{
+"path": "/home/user/images/fifty/20-poster-riso-gig.png",
+"tags": [
+"fifty",
+"gig",
+"poster",
+"riso"
+]
+},
+{
+"path": "/home/user/images/fifty/21-poster-swiss-grid.png",
+"tags": [
+"fifty",
+"grid",
+"poster",
+"swiss"
+]
+},
+{
+"path": "/home/user/images/fifty/22-poster-artdeco.png",
+"tags": [
+"artdeco",
+"fifty",
+"poster"
+]
+},
+{
+"path": "/home/user/images/fifty/23-poster-ukiyoe.png",
+"tags": [
+"fifty",
+"poster",
+"ukiyoe"
+]
+},
+{
+"path": "/home/user/images/fifty/24-poster-brutalist.png",
+"tags": [
+"brutalist",
+"fifty",
+"poster"
+]
+},
+{
+"path": "/home/user/images/fifty/25-poster-film-cutpaper.png",
+"tags": [
+"cutpaper",
+"fifty",
+"film",
+"poster"
+]
+},
+{
+"path": "/home/user/images/fifty/26-poster-infographic.png",
+"tags": [
+"fifty",
+"infographic",
+"poster"
+]
+},
+{
+"path": "/home/user/images/fifty/27-poster-travel-wpa.png",
+"tags": [
+"fifty",
+"poster",
+"travel",
+"wpa"
+]
+},
+{
+"path": "/home/user/images/fifty/28-poster-museum-specimen.png",
+"tags": [
+"fifty",
+"museum",
+"poster",
+"specimen"
+]
+},
+{
+"path": "/home/user/images/fifty/29-album-cover-diecut.png",
+"tags": [
+"album",
+"cover",
+"diecut",
+"fifty"
+]
+},
+{
+"path": "/home/user/images/fifty/30-book-cover-foil.png",
+"tags": [
+"book",
+"cover",
+"fifty",
+"foil"
+]
+},
+{
+"path": "/home/user/images/fifty/31-ad-hero-surahi.png",
+"tags": [
+"fifty",
+"hero",
+"surahi"
+]
+},
+{
+"path": "/home/user/images/fifty/32-ad-price-led.png",
+"tags": [
+"fifty",
+"led",
+"price"
+]
+},
+{
+"path": "/home/user/images/fifty/33-ad-ugc-honest.png",
+"tags": [
+"fifty",
+"honest",
+"ugc"
+]
+},
+{
+"path": "/home/user/images/fifty/34-ad-comparison.png",
+"tags": [
+"comparison",
+"fifty"
+]
+},
+{
+"path": "/home/user/images/fifty/35-ad-typographic.png",
+"tags": [
+"fifty",
+"typographic"
+]
+},
+{
+"path": "/home/user/images/fifty/36-ad-billboard-ooth.png",
+"tags": [
+"billboard",
+"fifty",
+"ooth"
+]
+},
+{
+"path": "/home/user/images/fifty/37-ad-perfume.png",
+"tags": [
+"fifty",
+"perfume"
+]
+},
+{
+"path": "/home/user/images/fifty/38-ad-sneaker.png",
+"tags": [
+"fifty",
+"sneaker"
+]
+},
+{
+"path": "/home/user/images/fifty/39-ad-food-app.png",
+"tags": [
+"app",
+"fifty",
+"food"
+]
+},
+{
+"path": "/home/user/images/fifty/40-ad-pet-care.png",
+"tags": [
+"care",
+"fifty",
+"pet"
+]
+},
+{
+"path": "/home/user/images/fifty/41-ui-app-screen.png",
+"tags": [
+"app",
+"fifty",
+"screen"
+]
+},
+{
+"path": "/home/user/images/fifty/42-ui-landing-hero.png",
+"tags": [
+"fifty",
+"hero",
+"landing"
+]
+},
+{
+"path": "/home/user/images/fifty/43-character-sheet.png",
+"tags": [
+"character",
+"fifty",
+"sheet"
+]
+},
+{
+"path": "/home/user/images/fifty/44-storyboard.png",
+"tags": [
+"fifty",
+"storyboard"
+]
+},
+{
+"path": "/home/user/images/fifty/45-comic-page.png",
+"tags": [
+"comic",
+"fifty",
+"page"
+]
+},
+{
+"path": "/home/user/images/fifty/46-editorial-spread.png",
+"tags": [
+"editorial",
+"fifty",
+"spread"
+]
+},
+{
+"path": "/home/user/images/fifty/47-packaging-dieline.png",
+"tags": [
+"dieline",
+"fifty",
+"packaging"
+]
+},
+{
+"path": "/home/user/images/fifty/48-sticker-sheet.png",
+"tags": [
+"fifty",
+"sheet",
+"sticker"
+]
+},
+{
+"path": "/home/user/images/fifty/49-icon-set.png",
+"tags": [
+"fifty",
+"icon",
+"set"
+]
+},
+{
+"path": "/home/user/images/fifty/50-map-isometric.png",
+"tags": [
+"fifty",
+"isometric",
+"map"
+]
+},
+{
+"path": "/home/user/images/fifty/contact-sheet-50.jpg",
+"tags": [
+"contact",
+"fifty",
+"sheet"
+]
+},
+{
+"path": "/home/user/images/fifty/control/01-anime-cel.png",
+"tags": [
+"anime",
+"cel",
+"control",
+"fifty"
+]
+},
+{
+"path": "/home/user/images/fifty/control/09-logo-raat.png",
+"tags": [
+"control",
+"fifty",
+"logo",
+"raat"
+]
+},
+{
+"path": "/home/user/images/fifty/control/20-poster-riso.png",
+"tags": [
+"control",
+"fifty",
+"poster",
+"riso"
+]
+},
+{
+"path": "/home/user/images/fifty/control/26-poster-infographic.png",
+"tags": [
+"control",
+"fifty",
+"infographic",
+"poster"
+]
+},
+{
+"path": "/home/user/images/fifty/control/32-ad-price.png",
+"tags": [
+"control",
+"fifty",
+"price"
+]
+},
+{
+"path": "/home/user/images/fifty/control/35-ad-typographic.png",
+"tags": [
+"control",
+"fifty",
+"typographic"
+]
+},
+{
+"path": "/home/user/images/fifty/control/37-ad-perfume.png",
+"tags": [
+"control",
+"fifty",
+"perfume"
+]
+},
+{
+"path": "/home/user/images/fifty/control/43-character-sheet.png",
+"tags": [
+"character",
+"control",
+"fifty",
+"sheet"
+]
+},
+{
+"path": "/home/user/images/fifty/control/49-icon-set.png",
+"tags": [
+"control",
+"fifty",
+"icon",
+"set"
+]
+},
+{
+"path": "/home/user/images/fifty/control/50-map-isometric.png",
+"tags": [
+"control",
+"fifty",
+"isometric",
+"map"
+]
+},
+{
+"path": "/home/user/images/v42/01-carrier-inkbudget-poster.png",
+"tags": [
+"carrier",
+"inkbudget",
+"poster",
+"v42"
+]
+},
+{
+"path": "/home/user/images/v42/02-marketplace-main-image.png",
+"tags": [
+"main",
+"marketplace",
+"v42"
+]
+},
+{
+"path": "/home/user/images/v43/12-product-rich.png",
+"tags": [
+"product",
+"v43"
+]
+},
+{
+"path": "/home/user/images/v43/16-food-rich.png",
+"tags": [
+"food",
+"v43"
+]
+},
+{
+"path": "/home/user/images/v43/20-riso-rich.png",
+"tags": [
+"riso",
+"v43"
+]
+},
+{
+"path": "/home/user/images/verticals/01-anime-after-fight.png",
+"tags": [
+"after",
+"anime",
+"fight",
+"verticals"
+]
+},
+{
+"path": "/home/user/images/verticals/02-portrait-unposed.png",
+"tags": [
+"portrait",
+"unposed",
+"verticals"
+]
+},
+{
+"path": "/home/user/images/verticals/03-fantasy-dragon-blue-hour.png",
+"tags": [
+"blue",
+"dragon",
+"fantasy",
+"hour",
+"verticals"
+]
+},
+{
+"path": "/home/user/images/verticals/04-3d-character-offduty.png",
+"tags": [
+"character",
+"offduty",
+"verticals"
+]
+},
+{
+"path": "/home/user/images/verticals/05-arch-room-in-use.png",
+"tags": [
+"arch",
+"room",
+"use",
+"verticals"
+]
+},
+{
+"path": "/home/user/images/verticals/06-logo-mark-system.png",
+"tags": [
+"logo",
+"mark",
+"system",
+"verticals"
+]
+},
+{
+"path": "/home/user/evals/bare/B1-festival-poster-retry.png",
+"tags": [
+"bare",
+"festival",
+"poster"
+]
+},
+{
+"path": "/home/user/evals/bare/B1-festival-poster.png",
+"tags": [
+"bare",
+"festival",
+"poster"
+]
+},
+{
+"path": "/home/user/evals/bare/B2-soap-ad-retry.png",
+"tags": [
+"bare",
+"soap"
+]
+},
+{
+"path": "/home/user/evals/bare/B2-soap-ad.png",
+"tags": [
+"bare",
+"soap"
+]
+},
+{
+"path": "/home/user/evals/bare/B3-album-cover.png",
+"tags": [
+"album",
+"bare",
+"cover"
+]
+},
+{
+"path": "/home/user/evals/bare/B4-menu-card.png",
+"tags": [
+"bare",
+"card",
+"menu"
+]
+},
+{
+"path": "/home/user/evals/rich/B1-festival-rich.png",
+"tags": [
+"festival"
+]
+},
+{
+"path": "/home/user/evals/rich/B2-soap-rich.png",
+"tags": [
+"soap"
+]
+},
+{
+"path": "/home/user/evals/rich/B4-menu-rich.png",
+"tags": [
+"menu"
+]
+},
+{
+"path": "/home/user/evals/skill/B1-festival-poster.png",
+"tags": [
+"festival",
+"poster",
+"skill"
+]
+},
+{
+"path": "/home/user/evals/skill/B2-soap-ad.png",
+"tags": [
+"skill",
+"soap"
+]
+},
+{
+"path": "/home/user/evals/skill/B3-album-cover.png",
+"tags": [
+"album",
+"cover",
+"skill"
+]
+},
+{
+"path": "/home/user/evals/skill/B4-menu-card.png",
+"tags": [
+"card",
+"menu",
+"skill"
+]
+}
+]

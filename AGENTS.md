@@ -91,6 +91,11 @@ Concretely:
   detail), never against it with irony or concept. Asked for "a cute cat" and delivering a contemptuous
   editorial portrait is a miss, however well made. Test: read your prompt back and name its affect; if it
   isn't the human's word, rewrite before rendering.
+- **Fix type and highlight before writing.** Two families (display + text), three sizes, tracking tightening with size;
+  exactly one highlight from the ladder (scale jump → accent → isolation → weight → rule → spot finish). `skills/image-prompt/references/type-system.md`
+- **Run intake on loose briefs.** `python3 scripts/intake.py "<prompt>" --refs 3` keeps the keywords, modifies them into
+  rendering instructions, picks register + elements + type + highlight, and returns local reference images. Never write the
+  element list with numbers — the model prints the numerals.
 - **Declare the detail budget.** Choose a register first — sparse 3–5 elements, editorial 6–9, rich 10–16,
   maximal 17–30 — then list the elements by name from `skills/image-prompt/references/detail-budget.md`. A short
   prompt does not mean a simple image: it means the model fills the frame with its own prior (bokeh, badges,

@@ -153,6 +153,11 @@ def main(root="."):
             ("references/detail-budget.md", "## 3 · Element vocabulary", "detail-budget: per-topic vocabulary"),
             ("references/detail-budget.md", "Detail budget: the", "detail-budget: closing budget line"),
             ("SKILL.md", "Declare the detail budget", "law 14 present in SKILL.md"),
+            ("SKILL.md", "Decide the type system and the highlight", "law 15 present in SKILL.md"),
+            ("SKILL.md", "Intake before writing", "law 16 present in SKILL.md"),
+            ("references/type-system.md", "## 2 · The highlight ladder", "type-system: highlight ladder"),
+            ("references/type-system.md", "Tracking by size", "type-system: tracking table"),
+            ("references/detail-budget.md", "Never number the list", "detail-budget: no numbered lists"),
         ]
         for rel, needle, label in doctrine:
             f = (sk / rel) if rel != "SKILL.md" else (sk / "SKILL.md")
