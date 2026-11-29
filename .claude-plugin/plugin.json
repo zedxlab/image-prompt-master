@@ -1,7 +1,7 @@
 {
   "name": "image-prompt",
   "description": "Production-grade image prompt engineering: six-gate protocol, nine-block design skeleton, four new references (taxonomy, escalation, ad-master, poster-master), and a Gate 0 pre-flight brief that reads a real brand's site and wordmark before anything is designed.",
-  "version": "4.2.0",
+  "version": "4.3.0",
   "author": {
     "name": "zedxlab",
     "url": "https://github.com/zedxlab"

@@ -5,7 +5,7 @@ license: MIT
 compatibility: Needs an image-generation tool (a built-in image tool or an HTTP endpoint that accepts a prompt string) plus web fetch for Gate 0 on real brands; corpus search needs Python 3.
 metadata:
   author: zedxlab
-  version: "4.2.0"
+  version: "4.3.0"
   homepage: https://github.com/zedxlab/image-prompt-master
 allowed-tools: Read Write Edit Bash WebFetch WebSearch
 ---
@@ -128,6 +128,7 @@ three *sections* with line numbers. `--list` prints the index. Cheaper than read
 | **posters: 18 genres, 7 grids, print process, 10 devices** | `references/poster-master.md` |
 | **the carrier, the ink budget, one-ink discipline** | `references/poster-master.md` §9–10 |
 | **turn an ordinary prompt into an extraordinary one** | `references/escalation.md` |
+| **how many elements, and which ones — per topic** | `references/detail-budget.md` |
 | genre playbook: ad / poster / website ad / fashion / casual / realistic | `references/category-playbooks.md` |
 | gates, router, consistency, negatives | `references/protocol.md` |
 | 13 archetype templates (prose + JSON + top traps) | `references/templates.md` |
@@ -193,6 +194,12 @@ Full table, with what each gate protects: `references/protocol.md` § Tiers.
 12. **Name the carrier.** A poster, ad or cover must say what physically holds the image — photo crop,
     ink block, paper cutout, specimen, texture window, printed illustration, or the type itself.
     Without a carrier the model invents a glossy render. Table: `references/poster-master.md` §9.
+14. **Declare the detail budget.** Before writing, pick a register — sparse 3–5 elements, editorial
+    6–9, rich 10–16, maximal 17–30 — and list the elements by name. Detail is the number of things left
+    in the frame, not the length of the prompt: a short prompt fills the frame from the model's prior
+    (bokeh, badges, taglines), and eighteen negatives leave six things. One hero only, 35–55% of frame.
+    `sparse` requires a written reason. Close every prompt with *"Detail budget: the N elements listed
+    above, nothing else added."* Vocabulary per topic: `references/detail-budget.md`.
 13. **No claim without evidence.** Before writing ad copy, list each claim with the proof on file and
     tier it *proven / soft / banned*. A banned claim leaves the brief — it is not softened in the
     prompt. Missing data is labelled as an assumption in the delivery note, never invented.

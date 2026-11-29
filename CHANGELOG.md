@@ -6,6 +6,23 @@ frontmatter disagree.
 
 ---
 
+## 4.3.0 — 2026-11-29 · the detail budget
+
+A measured failure, not a hunch. Four briefs were run twice — once as a one-line prompt, once through
+this skill. The skill was correct 4/4 and the one-liners 1/4, but the one-liners *looked better*: 19
+visible elements against 6. Counted by hand from the renders, in `evals/` of the working repo. The
+cause was mechanical, not aesthetic — a short prompt is high entropy, so the model fills the frame
+from its prior; eighteen negatives delete eighteen classes of element.
+
+- **The density dial** — `sparse` 3–5 · `editorial` 6–9 · `rich` 10–16 · `maximal` 17–30 elements,
+  declared before writing. `sparse` now needs a written reason; restraint is a decision, not a default.
+- **The element vocabulary, per topic** — 27 topic rows × four columns (hero detail · secondary
+  elements · typographic furniture · honest imperfection), so a budget can be filled with material
+  instead of with invented copy. → `references/detail-budget.md`
+- **The budget line** — every prompt now closes with *"Detail budget: the N elements listed above,
+  nothing else added."*
+- **Law 14** in `SKILL.md`, the same rule in `AGENTS.md`, and four new validator checks (50 total).
+
 ## 4.2.0 — 2026-11-29 · the enforcement release
 
 Five ideas taken from five repos, each one fixing something this skill could describe but not

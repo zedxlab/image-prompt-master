@@ -91,6 +91,10 @@ Concretely:
   detail), never against it with irony or concept. Asked for "a cute cat" and delivering a contemptuous
   editorial portrait is a miss, however well made. Test: read your prompt back and name its affect; if it
   isn't the human's word, rewrite before rendering.
+- **Declare the detail budget.** Choose a register first — sparse 3–5 elements, editorial 6–9, rich 10–16,
+  maximal 17–30 — then list the elements by name from `skills/image-prompt/references/detail-budget.md`. A short
+  prompt does not mean a simple image: it means the model fills the frame with its own prior (bokeh, badges,
+  taglines). Sparse needs a written reason. Close with "Detail budget: the N elements listed above, nothing else added."
 - **Name the carrier.** A poster, ad or cover must say what physically holds the image — photo crop, ink block,
   paper cutout, specimen, texture window, printed illustration, or the type itself. No carrier and the model
   invents a glossy render (`skills/image-prompt/references/poster-master.md` §9).

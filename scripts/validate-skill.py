@@ -149,6 +149,10 @@ def main(root="."):
             ("references/reverse-prompt.md", "The leak check", "reverse-prompt: leak check"),
             ("references/reverse-prompt.md", "Root-cause repair", "reverse-prompt: root-cause repair"),
             ("references/escalation.md", "## 6b", "escalation §6b affect lock"),
+            ("references/detail-budget.md", "## 1 · The density dial", "detail-budget: density dial"),
+            ("references/detail-budget.md", "## 3 · Element vocabulary", "detail-budget: per-topic vocabulary"),
+            ("references/detail-budget.md", "Detail budget: the", "detail-budget: closing budget line"),
+            ("SKILL.md", "Declare the detail budget", "law 14 present in SKILL.md"),
         ]
         for rel, needle, label in doctrine:
             f = (sk / rel) if rel != "SKILL.md" else (sk / "SKILL.md")
