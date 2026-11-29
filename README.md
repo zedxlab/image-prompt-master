@@ -24,7 +24,7 @@
 A single agent skill (works in Claude Code, Codex, Cursor, or any tool that loads `SKILL.md`) that
 turns a one-line idea into a prompt that actually reproduces.
 
-It is a **merge of four of the best image-prompting skill repos** — not a wrapper around one of
+It is a **merge of five of the best image-prompting skill repos** — not a wrapper around one of
 them — plus the writing discipline that makes prompts reproducible:
 
 - the **6 gates** — *Intent → Subject → Composition → Text → Style → Constraints* — give you an
@@ -50,7 +50,7 @@ Both examples above were rendered **first pass, no retries**, straight from the 
 **Claude Code / Claude Desktop / any `SKILL.md` loader**
 
 ```bash
-git clone https://github.com/<you>/image-prompt-master.git
+git clone https://github.com/zedxlab/image-prompt-master.git
 mkdir -p ~/.claude/skills
 ln -s "$(pwd)/image-prompt-master/skills/image-prompt" ~/.claude/skills/image-prompt
 ```
