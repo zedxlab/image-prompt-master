@@ -1,0 +1,84 @@
+# Changelog
+
+All notable changes to **image-prompt**. Versions follow the frontmatter `metadata.version` in
+`skills/image-prompt/SKILL.md`, and `scripts/validate-skill.py` fails if this file and the
+frontmatter disagree.
+
+---
+
+## 4.2.0 — 2026-11-29 · the enforcement release
+
+Five ideas taken from five repos, each one fixing something this skill could describe but not
+enforce. No new files in `references/` — the library got denser, not bigger.
+
+**Tiered gates.** The eleven quality laws were all shouting at the same volume, so none of them bit.
+Gates now come in three tiers — **Floor** (never ships, a violation is a re-do), **Reflex** (the
+model's default, overridable only with a stated reason), **Finish** (craft, never blocks).
+*From `Nutlope/hallmark`.* → `SKILL.md` § Tiers, `references/protocol.md` § Tiers.
+
+**The carrier rule.** Every poster/ad prompt must name what physically holds the image — photo crop,
+ink block, paper cutout, specimen, texture window, printed illustration, or the type itself. Without
+a carrier the model invents a glossy render. *From `LiamGvchi/gc-minimal-zine-poster`.*
+→ law 12, `references/poster-master.md` §9.
+
+**The ink budget.** One dominant plate, one narrowly assigned accent; two inks means two inks; grey
+is a halftone plate, not a gradient; the paper stock counts as a hex. *From
+`yanliudesign/mono-color-skill`.* → `references/poster-master.md` §10.
+
+**The evidence ledger.** Ad copy may only say what the brief can prove. Every claim is tiered
+*proven / soft / banned* before a single adjective is written; banned claims leave the brief rather
+than getting softened in the prompt. One frame resolves one purchase decision. Marketplace musts
+(white ground, ≥85% fill, no overlay text) are prompt fields, not post-render patches. *From
+`feichanggege/ecommerce-visual-copywriting-skill` and `motiful/product-shots`.*
+→ law 13, `references/ad-master.md` §9–10.
+
+**Three reverse-mode checks.** Leak check (a borrowed style drags its subject along), the
+ten-dimension style fingerprint, and root-cause repair — change only the 1–2 sentences that caused
+the miss, keep what worked. Plus a zero-fabrication rule for camera and software names. *From
+`LunarXuan/image-prompt-reverse`.* → `references/reverse-prompt.md`.
+
+**Retrieval instead of recall.** `scripts/find.py <keyword>` greps all 24 references and returns the
+top three *sections* with line numbers; `--list` prints the index. Headings score 3× body text, so a
+section *about* risograph outranks one that mentions it once.
+
+**Housekeeping.** `image-prompt-skill.zip` (164 K) removed from the tree — it is a release asset and
+it goes stale silently. `.gitignore` extended (python, OS, `dist/`). `assets/` re-encoded 840 K → 372 K.
+Validator 32 → 46 checks, now including the doctrine that must never silently disappear.
+
+---
+
+## 4.1.0 — 2026-11-28 · analyse first, then design
+
+- **`references/topic-analysis.md`** — the mandatory step before any prompt: thesis in eight words,
+  one creative angle from twelve generators, then the medium. *"A dragon"* is not a prompt; *"the
+  myth has outlived the believers"* is. Shown to the human as three lines before rendering.
+- **`references/verticals.md`** — 19 verticals (anime, portrait, fantasy, cinematic, 3D, fashion,
+  landscape, architecture, logo, pets, historical, product, tattoo, game, memes, food, dark fantasy,
+  minimal, 3D typography), each with must-haves, traps and a starter block.
+- **Affect lock** (`references/escalation.md` §6b) — a named feeling is a requirement, not a
+  starting point. Escalate *inside* cute/cosy/calm/epic/funny/premium; never against it with irony.
+- Gate 0 extended to sample the wordmark and palette off a real site before designing.
+
+## 4.0.0 — 2026-11-27 · ad and poster depth
+
+- **`references/ad-master.md`** — seven phases compressed into one session, the psychology pillar
+  map, twenty archetypes with copy systems, four-slot copy hierarchy, lighting/material recipes, UGC
+  honesty mode, and a four-variant test matrix.
+- **`references/poster-master.md`** — the distance contract, eighteen genres with their native
+  furniture, seven grids, typography furniture, print process → prompt language, ten ownable devices.
+- **`references/escalation.md`** — fifteen escalation moves for turning an ordinary prompt into an
+  extraordinary one, with the affect lock and a scoring row for brief fidelity.
+- **`references/taxonomy.md`**, `category-playbooks.md` — classification before design.
+
+## 3.1.0 — 2026-11-26 · Gate 0
+
+- Pre-flight brief for any real named brand: fetch the home page, `/pricing`, `/faq`, the `og:image`
+  and the logo; sample real hexes with PIL; write a one-screen brief before any pixels.
+- `references/preflight-brief.md`; the "real brand = fetched brand" law.
+
+## 3.0.0 — 2026-11-25 · the merge
+
+- Six-gate protocol × nine-block skeleton, thirteen archetypes, twenty-nine scene recipes, twenty
+  edit recipes, reverse-prompt framework, verify-the-render loop.
+- Merged from the best of the image-prompting skill repos rather than wrapping one — see
+  `docs/repositories.md` for the sources and what each contributed.

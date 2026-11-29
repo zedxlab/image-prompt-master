@@ -1,23 +1,24 @@
 ---
 name: image-prompt
-version: 3.1-master
-description: >-
-  Turn an idea, a brief, or a reference image into a production-grade image prompt AND the
-  rendered image. For any real named brand it runs Gate 0 first: fetch the site, read what the
-  product actually does, sample the real wordmark and palette, write a one-screen brief — and only
-  then design. Builds prompts on a 6-gate protocol (Intent → Subject → Composition → Text →
-  Style → Constraints) expanded with a 9-block design skeleton (named zones, hex palette, real
-  fonts, mood, finish), routes to 13 artifact archetypes, 29 scene recipes and a 15-look style
-  menu, and handles image→image edits, identity-preserving posters, and reverse-engineering a
-  prompt out of a reference image. Use whenever the user wants a poster, ad, landing/UI mockup,
-  logo, infographic, product shot, photoreal scene, game screenshot, character sheet, album or
-  book cover — or says "make a prompt for", "design me a", "same style as this", "fix the text
-  in my image", "keep the same face", "put me in this photo", "why does this image work".
+description: Turns an idea, brief or reference image into a production-grade image prompt plus the rendered image. Runs a topic analysis first (thesis in 8 words + creative angle), covers 19 verticals (anime, portraits, fantasy, cinematic, 3D, fashion, landscapes, architecture, logos, pets, historical, product, tattoo, game characters, memes, food, dark fantasy, minimalist illustration, 3D typography), and builds on a six-gate protocol, a 9-block skeleton, a taxonomy of 2D/3D/photo mediums plus print processes, a 15-move escalation engine, ad and poster depth, and a Gate 0 brief that fetches a real brand's site, wordmark and palette before designing. Use for posters, ads, portraits, landing and UI mockups, product shots, logos, infographics, photoreal scenes, character sheets, edits and reverse-engineered prompts. Trigger with 'make a poster', 'design me a', 'ad for <site>', 'make this better', 'same style as this', 'prompt from this image'.
+license: MIT
+compatibility: Needs an image-generation tool (a built-in image tool or an HTTP endpoint that accepts a prompt string) plus web fetch for Gate 0 on real brands; corpus search needs Python 3.
+metadata:
+  author: zedxlab
+  version: "4.2.0"
+  homepage: https://github.com/zedxlab/image-prompt-master
+allowed-tools: Read Write Edit Bash WebFetch WebSearch
 ---
+
 
 # image-prompt — master
 
 One skill, five modes, one protocol. Prompt craft and rendering in the same pass.
+
+> **Installing this into an agent?** If the agent was handed only the repo URL, point it at
+> `AGENTS.md` at the repo root: five-step bootstrap, tool-binding ladder, and the standing rule
+> that every image request — however casual — goes through this skill. Per-runtime paths in
+> `adapters/`.
 
 | Mode | Trigger | You produce |
 |---|---|---|
@@ -55,6 +56,25 @@ Design artifacts (poster, UI, infographic, logo, editorial) expand gates 3 and 5
 blocks**: concept · canvas · zones · subject · typography · palette · font role map · mood ·
 finish. Photoreal and game work swaps gates 3–5 for **SCENE / SUBJECT / ACTION / LIGHTING / CAMERA
 / HUD / TECHNICAL**.
+
+**First, analyse the topic — never prompt the request as given.** Seven intake questions, a
+decomposition grid, a thesis in ≤8 words, one of twelve angle generators (`references/topic-analysis.md`):
+*"a dragon"* is not a prompt, *"the myth has outlived the believers"* is. Then take the category's
+must-haves and traps from `references/verticals.md` — nineteen of them, anime to 3D typography.
+
+**Then classify, then escalate.** Six questions from `references/taxonomy.md` (medium · movement ·
+skeleton · type · colour · process) — whatever you can't answer, the model invents, and that invention
+is the generic "AI look". Then run the six passes in `references/escalation.md`: a plain prompt needs
+four to six of the fifteen moves (named medium, counts, measurements, material behaviour, one
+imperfection, named skeleton, zones with %, one contrast pair, real quoted copy, hexes with jobs,
+stated process). Ads get an extra pass — `ad-master.md` for archetype, claim, CTA and the four-slot
+copy hierarchy; posters get `poster-master.md` for genre furniture, grid and print process.
+
+**Then pick the genre playbook** — each genre has native furniture that must exist or the artifact
+is a different thing: ad → CTA + fine print; poster → credit block + print process; website ad →
+nav + button + "simulated text blocks"; fashion → garment construction + fabric behaviour; casual
+→ named imperfections + camera honesty; realistic → lens/aperture/ISO before adjectives.
+Skeletons, traps and the 11-line compact form for plain-string APIs → `references/category-playbooks.md`.
 
 Full detail, consistency contracts, prose-vs-JSON and the negatives table → `references/protocol.md`.
 
@@ -94,9 +114,21 @@ those is not an inference, it is a false ad — see `references/preflight-brief.
 
 ## Load on demand — don't dump the library into context
 
+**Don't know which file?** `bash scripts/find.py <keyword>` — greps all 24 references, returns the top
+three *sections* with line numbers. `--list` prints the index. Cheaper than reading the library.
+
 | Need | Read |
 |---|---|
 | **real brand / URL in the ask — fetch, brief, logo policy** | `references/preflight-brief.md` |
+| **analyse the topic: thesis + angle before any prompt** | `references/topic-analysis.md` |
+| **19 verticals: anime, portrait, fantasy, cinematic, 3D, fashion, landscape, architecture, logo, pets, historical, product, tattoo, game, memes, food, dark fantasy, minimal, 3D type** | `references/verticals.md` |
+| any medium: 2D · 3D · photo · hybrid, eras, grids, print process | `references/taxonomy.md` |
+| **advertising: archetypes, copy system, lighting recipes, test matrix** | `references/ad-master.md` |
+| **an ad claim, a regulated word, a marketplace listing image** | `references/ad-master.md` §9–10 |
+| **posters: 18 genres, 7 grids, print process, 10 devices** | `references/poster-master.md` |
+| **the carrier, the ink budget, one-ink discipline** | `references/poster-master.md` §9–10 |
+| **turn an ordinary prompt into an extraordinary one** | `references/escalation.md` |
+| genre playbook: ad / poster / website ad / fashion / casual / realistic | `references/category-playbooks.md` |
 | gates, router, consistency, negatives | `references/protocol.md` |
 | 13 archetype templates (prose + JSON + top traps) | `references/templates.md` |
 | 29 opinionated scene recipes | `references/recipes.md` |
@@ -112,6 +144,26 @@ those is not an inference, it is a false ad — see `references/preflight-brief.
 | need raw prompt material / examples | `references/corpus/` → `search_corpus.py` |
 
 ---
+
+## Tiers — flat rules don't get enforced
+
+Eleven laws at the same volume all feel important, so none of them bite. Three tiers fix it. When you
+overrule a Reflex gate, name it and the reason in one line of the delivery note.
+
+**Floor — never ship past it. A violation is a re-do, not a note.** a quoted string missing or
+misspelled · a subject cropped at an edge nobody asked to crop · a hex role collision · an invented
+fact (claim, price, date, logo) · a real trademark or a real person's face the user didn't supply ·
+type below 2.5% of frame height · the affect inverted (a "cute" brief delivered cold).
+
+**Reflex — the model's default. Overrule only with a stated reason.** centred hero and symmetric
+margins · three or more fonts · vignette or glow "for depth" · full-frame subject, zero negative
+space · a gradient ground nobody asked for · every headline word shouting.
+
+**Finish — craft. Chase it, it never blocks a ship.** dot gain and screen angle · hairline weights,
+trapping, 1 mm registration offset · one honest imperfection · letter-spacing on one word · grain
+that matches the ISO the prompt claims.
+
+Full table, with what each gate protects: `references/protocol.md` § Tiers.
 
 ## Quality law (non-negotiable)
 
@@ -133,9 +185,18 @@ those is not an inference, it is a false ad — see `references/preflight-brief.
    the photo.
 9. **No empty stacking** — "masterpiece, best quality, ultra HD, trending on artstation" adds noise,
    not control. Cut it.
-10. **Real brand = fetched brand.** Wordmark, palette, numbers, CTA and caution line are copied from
+10. **Classify before you design** — one value per taxonomy dimension, or the model picks the average
+    of the internet for you.
+11. **Real brand = fetched brand.** Wordmark, palette, numbers, CTA and caution line are copied from
     Gate 0's brief, not from memory. A creative that breaks the brief is a re-do, however good it
     looks.
+12. **Name the carrier.** A poster, ad or cover must say what physically holds the image — photo crop,
+    ink block, paper cutout, specimen, texture window, printed illustration, or the type itself.
+    Without a carrier the model invents a glossy render. Table: `references/poster-master.md` §9.
+13. **No claim without evidence.** Before writing ad copy, list each claim with the proof on file and
+    tier it *proven / soft / banned*. A banned claim leaves the brief — it is not softened in the
+    prompt. Missing data is labelled as an assumption in the delivery note, never invented.
+    Ledger: `references/ad-master.md` §9.
 
 ## Text discipline — the #1 failure mode
 

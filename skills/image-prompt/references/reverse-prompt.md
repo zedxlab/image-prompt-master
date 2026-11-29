@@ -55,3 +55,24 @@ Text, Style, Constraints. That tells them which lever to pull to make their own 
 
 > Full dimension lists: `reverse-prompt-framework.md`. Per-subject-type rules (portraits, products,
 > posters/typography, UI, 3D, illustration): `reverse-prompt-categories.md`.
+
+## Three checks that make a reverse prompt reproduce
+
+**1 · The leak check.** Borrowing a style drags its subject along — the roses arrive with the oil
+painting. Before writing, list every noun that belongs to the *reference's* content, delete them,
+then re-read the prompt: if any of those nouns survived inside a style clause, the leak is still open.
+
+**2 · The ten-dimension fingerprint.** Style is portable only when written as measurements. Name all
+ten, or the model fills the gaps: substrate · mark-making (edge quality, stroke width) · colour system
+(how many inks, how they overlap) · value structure (contrast ratio, where the darks sit) ·
+texture and defect · typography behaviour · depth model (flat, layered, atmospheric) · lighting logic ·
+era signal · finish.
+
+**3 · Root-cause repair, not rewrite.** When a render misses, compare three things — reference,
+render, prompt — and change **only the 1–2 sentences whose absence caused the miss**. Keep every
+sentence that already worked. Rewriting the whole prompt to fix the hands throws away the
+composition that was correct.
+
+**Zero-fabrication rule:** no camera body, lens, film stock, render engine, artist or brand name
+unless it is visible evidence. No evidence → describe the effect instead: "compressed perspective,
+shallow plane of focus", not "85mm f/1.4".

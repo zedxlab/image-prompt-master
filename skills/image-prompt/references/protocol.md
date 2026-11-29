@@ -24,6 +24,41 @@ infographics, logos and editorial work.
 | **5 Style** | Medium/technique, palette as hex mapped to elements, lighting, texture, finish, mood cluster, authority tag. | palette · mood · finish |
 | **6 Constraints** | The negatives that kill this artifact's specific failure modes + IP safety + "no extra text". Load-bearing, not polish. | constraints |
 
+---
+
+## Tiers — what never ships, what you may overrule, what never blocks
+
+Eleven flat rules all feel equally important, so none of them get enforced. Three tiers fix that.
+When you overrule a Reflex gate, say so in one line of the delivery note. Silent overrides are how
+a prompt becomes the internet's average.
+
+**Floor — never ship past it. A violation is a re-do, not a note.**
+- a quoted string missing, misspelled, or doubled in the render
+- subject cropped at a frame edge the brief never asked to crop
+- hex role collision — two elements handed the same "accent" job
+- an invented fact: a claim, price, date, logo or statistic the brief never gave
+- a real trademark or real person's likeness the user didn't supply
+- type below 2.5% of the frame's height (unreadable at thumbnail)
+- the affect inverted — a "cute" brief delivered cold (see `escalation.md` §6b)
+
+**Reflex — the model's default. Overrule it only with a stated reason, in writing.**
+- centred hero, symmetric margins
+- three or more fonts
+- a vignette or glow added to "create depth"
+- full-frame subject, zero negative space
+- a gradient ground the brief never asked for
+- every headline word big, bold, shouting
+
+Override is legal: *"centred — this brief is a memorial; asymmetry would read as a joke."*
+Unstated default is not.
+
+**Finish — craft detail. Chase it, it never blocks a ship.**
+- dot gain, halftone screen angle, paper fibre direction
+- hairline weights, trapping, 1 mm registration offset
+- one honest imperfection — a scuff, a fold, a dust speck
+- letter-spacing on a single word, optical margin alignment
+- grain structure that matches the ISO the prompt claims
+
 **Gate order is diagnostic too.** When something comes out wrong, fix in gate order 1→6 (see
 `troubleshooting.md`), because earlier gates gate later ones.
 

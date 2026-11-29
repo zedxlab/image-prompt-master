@@ -12,9 +12,9 @@
 </p>
 
 <p align="center">
-  <code>6-gate protocol</code> · <code>9-block design skeleton</code> · <code>13 archetypes</code> ·
-  <code>29 scene recipes</code> · <code>15-look style menu</code> · <code>20 edit recipes</code> ·
-  <code>5,100-prompt searchable corpus</code>
+  <code>6 gates in 3 tiers</code> · <code>9-block design skeleton</code> · <code>19 verticals</code> ·
+  <code>20 ad archetypes</code> · <code>18 poster genres</code> · <code>15-look style menu</code> ·
+  <code>20 edit recipes</code> · <code>5,100-prompt searchable corpus</code>
 </p>
 
 ---
@@ -35,19 +35,101 @@ them — plus the writing discipline that makes prompts reproducible:
 
 Both examples above were rendered **first pass, no retries**, straight from the skill.
 
-## Five modes
+## New in 4.2 — the skill can now *enforce*, not just describe
+
+| idea | what changed | where it came from |
+|---|---|---|
+| **Tiered gates** | eleven laws all shouted at once, so none of them bit. Now **Floor** (never ships — a missing string, an invented fact, type under 2.5% of frame height), **Reflex** (the model's default — overridable only with a stated reason), **Finish** (craft that never blocks). | `hallmark` |
+| **The carrier** | every poster/ad must name what physically holds the image — photo crop, ink block, paper cutout, specimen, texture window, or the type itself. No carrier → a glossy render. | `gc-minimal-zine-poster` |
+| **The ink budget** | one dominant plate, one narrowly assigned accent; grey is a halftone plate, not a gradient; the paper stock counts as a hex. | `mono-color-skill` |
+| **Evidence ledger** | ad copy may only say what the brief can prove. Claims tier as *proven / soft / banned* before writing; a banned claim leaves the brief instead of being softened into the prompt. | `ecommerce-visual-copywriting-skill` · `product-shots` |
+| **Reverse checks** | leak check, ten-dimension style fingerprint, root-cause repair (change the 1–2 sentences that caused the miss, keep the rest). | `image-prompt-reverse` |
+| **Retrieval** | `python3 scripts/find.py riso` → top three *sections* with line numbers, instead of loading 24 files. | `nano-banana-pro-prompts-recommend` |
+
+Full reasoning per release: [`CHANGELOG.md`](CHANGELOG.md). Sources, and what each contributed:
+[`docs/repositories.md`](docs/repositories.md) round five.
+
+## Modes
 
 | Mode | You say | You get |
 |---|---|---|
+| **Brief** | "an ad for dropyaar.in" | fetched brand brief first, then the creative |
 | **Generate** | "poster for a riso print fair", "app screen for a chai finder" | prompt + rendered image |
 | **Prompt** | "just the prompt, for Midjourney" | prompt only, per-model formatted |
 | **Edit** | *(attach a photo)* "restyle this / put me in a movie poster / fix the text" | change-vs-preserve edit + result |
 | **Reverse** | *(attach an image)* "make a prompt from this" | reconstructed prompt + negative prompt |
 | **Style** | "help me with the style" | 15-look menu → full build |
 
+```bash
+python3 scripts/find.py riso                         # which of the 24 references answers this?
+python3 scripts/find.py --list                       # one line per reference
+python3 scripts/validate-skill.py                    # 46 checks, spec + doctrine
+./scripts/install.sh --agent codex                   # or claude-code / openclaude / cursor / gemini
+```
+
+## Two things this skill does that most prompt libraries don't
+
+**Gate 0 — brief the brand before drawing it.** If the artifact advertises a real, named company —
+a domain, a product page, an app — the skill fetches the home page, `/pricing`, `/faq` and the
+`og:image`, samples the real palette out of the downloaded asset with PIL, and writes a one-screen
+brief (what it actually does, real numbers, wordmark casing, typeface class, voice, cautions, CTA)
+before a single prompt is written. `references/preflight-brief.md`. This exists because a promo pasted
+into a chat once produced ten beautiful creatives in a brand identity the product had never used.
+
+**A taxonomy and an escalation engine — because "3D render" is a shelf, not a technique.** `references/taxonomy.md` maps 8 dimensions (medium, era, composition logic, type, colour, print process, archetype, message type) into 54 named categories, each with the lever words that actually change output. `references/escalation.md` turns an ordinary prompt into a decided one with 15 moves in 6 passes, scored before and after the render. Depth for the two hardest genres: `references/ad-master.md` (7 phases, 20 archetypes, 4-slot copy hierarchy, 8 lighting recipes, test matrix) and `references/poster-master.md` (18 genres, 7 grids, 9 print processes, 10 ownable devices).
+
+**Six genre playbooks — because each genre has native furniture.** An ad without a CTA is wallpaper; a
+poster without a credit block is a social graphic; a landing page with 40 real strings degrades past
+twelve; a lookbook without garment construction renders latex; "casual" without named imperfections
+looks like stock; photoreal without lens/aperture/ISO numbers looks like CGI.
+`references/category-playbooks.md` gives one skeleton and one failure list per genre, plus the
+11-line compact form for plain-string APIs that truncate.
+
+## Works in six runtimes
+
+| Agent | Reads | One-line install |
+|---|---|---|
+| **Claude Code** | `SKILL.md` → auto-invoke, or `/image-prompt` | `/plugin marketplace add zedxlab/image-prompt-master` |
+| **OpenClaude** | `~/.claude/skills/` + `AGENTS.md` | `./scripts/install.sh --agent openclaude` |
+| **Codex CLI** | `AGENTS.md` (native) | `./scripts/install.sh --agent codex` |
+| **Cursor** | `.cursor/rules/*.mdc` | `./scripts/install.sh --agent cursor` |
+| **Gemini CLI** | `GEMINI.md` + `~/.gemini/skills/` | `./scripts/install.sh --agent gemini` |
+| **Anything else** | `SKILL.md` by path | see `adapters/generic.md` |
+
+Full per-runtime notes in [`adapters/`](adapters/), binding ladder in [`AGENTS.md`](AGENTS.md) §1.
+
+## Give an agent only the URL
+
+That is what [`AGENTS.md`](AGENTS.md) is for. An agent handed nothing but the repo URL reads it and gets:
+the five-step bootstrap, a tool-binding ladder (native tool → MCP → `$IMAGE_API_URL` → CLI → prompt-only),
+a routing table from request type to reference file, the eight quality laws, a do-not list, and a
+three-probe self-test it must pass before claiming adoption.
+
+And the part that persists — the **standing rule**:
+
+> Any request that would produce an image, however casual or vague, is routed through this skill
+> first. A bare user prompt is raw material, not a prompt.
+
+So a one-liner like *"a cool poster for my cafe"* comes back as a gated prompt plus a render, with one
+line saying what was added — not as the user's sentence forwarded to a model. "Don't overthink it"
+means compress the gates, not skip them.
+
 ## Install
 
-**Claude Code / Claude Desktop / any `SKILL.md` loader**
+This repo is packaged as a **Claude Code plugin** *and* a plain `SKILL.md` skill, so pick whichever
+fits. All three paths install the same file tree.
+
+**1 · Claude Code, as a plugin (recommended)**
+
+```bash
+/plugin marketplace add zedxlab/image-prompt-master
+/plugin install image-prompt@image-prompt-master
+```
+
+Manifest: `.claude-plugin/plugin.json` · skill: `skills/image-prompt/SKILL.md`. Update later with
+`/plugin update image-prompt`.
+
+**2 · Claude Code, as a personal skill**
 
 ```bash
 git clone https://github.com/zedxlab/image-prompt-master.git
@@ -55,8 +137,26 @@ mkdir -p ~/.claude/skills
 ln -s "$(pwd)/image-prompt-master/skills/image-prompt" ~/.claude/skills/image-prompt
 ```
 
-**Codex / Cursor / other agents** — point the agent at `skills/image-prompt/SKILL.md` and keep the
-`references/` folder beside it; the master file names every reference it expects.
+or let the script do it — `./scripts/install.sh` (symlinks into `~/.claude/skills` and refuses to
+clobber an existing directory).
+
+**3 · Any `SKILL.md` loader — Codex, Cursor, Gemini CLI, your own agent**
+
+Unzip `image-prompt-skill.zip`, drop the `image-prompt/` folder wherever that tool looks for skills,
+or point the agent at `skills/image-prompt/SKILL.md` and keep `references/` beside it — the master
+file names every reference it expects.
+
+**Verify the packaging before you trust it**
+
+```bash
+python3 scripts/validate-skill.py .
+# 32/32 checks passed — frontmatter spec, plugin manifest, AGENTS.md sections,
+# 7 referenced paths, 6 adapters, installer present
+```
+
+The validator enforces the Agent Skills spec: kebab-case `name` matching its directory, `description`
+under 1024 characters, no silently-ignored frontmatter keys, every `references/…` link resolving, and
+the plugin manifest's required fields.
 
 **Optional searchable corpus** (not shipped — third-party prompt data, fetched on demand):
 
@@ -72,6 +172,12 @@ skills/image-prompt/
 ├── SKILL.md                      # the master: modes, gates, workflow, tools, verify loop
 ├── CREDITS.md · LICENSES/        # attribution + upstream licences
 ├── references/
+│   ├── preflight-brief.md        # Gate 0 — fetch a real brand, sample its palette, brief it
+│   ├── taxonomy.md               # 8 dimensions → 54 categories, each with its lever words
+│   ├── escalation.md             # 15 moves, 6 passes, scoring — ordinary → extraordinary
+│   ├── ad-master.md              # ad depth: archetypes, copy slots, light recipes, test matrix
+│   ├── poster-master.md          # poster depth: genres, grids, print processes, devices
+│   ├── category-playbooks.md     # 6 genres: skeleton + traps + 11-line compact form
 │   ├── protocol.md               # 6 gates ⇄ 9 blocks, router, consistency, negatives
 │   ├── templates.md              # 13 archetypes, prose + JSON + top traps
 │   ├── recipes.md                # 29 scene recipes, each with "the one trick"
@@ -86,7 +192,10 @@ skills/image-prompt/
 │   ├── troubleshooting.md        # symptom → cause → fix, + verification checks
 │   ├── models/                   # per-model adapters (GPT Image, Gemini, MJ, FLUX, Recraft…)
 │   └── corpus/                   # search script (data fetched separately)
-└── demo/                         # the two renders above, with their prompts
+├── AGENTS.md                     # bootstrap for any agent given only the repo URL
+├── adapters/                     # claude-code · openclaude · codex · cursor · gemini-cli · generic
+├── demo/                         # the two renders above, with their prompts
+└── .claude-plugin/               # plugin.json + marketplace.json for /plugin install
 ```
 
 ## The quality law
@@ -109,6 +218,17 @@ Built on the shoulders of, and with thanks to:
 - [wuyoscar/GPT-Image2-Skill](https://github.com/wuyoscar/GPT-Image2-Skill) — MIT — image → prompt framework
 - [VulcanEon/awesome-gpt-image-2.5-prompts](https://github.com/VulcanEon/awesome-gpt-image-2.5-prompts) — MIT — 20 refinement recipes, delivery checks
 - [locqueliu/image-prompter-skills](https://github.com/locqueliu/image-prompter-skills) — Apache-2.0 — option-first workflow, normalised corpora
+
+**Round two — category playbooks** (techniques extracted, no code copied):
+
+[ZeroLu/awesome-gpt-image](https://github.com/ZeroLu/awesome-gpt-image) · [YouMind-OpenLab/awesome-gpt-image-2](https://github.com/YouMind-OpenLab/awesome-gpt-image-2) · [no-chili/awesome-gpt-image-2-prompts](https://github.com/no-chili/awesome-gpt-image-2-prompts) · [krisyangdev/gpt-image-2-prompts](https://github.com/krisyangdev/gpt-image-2-prompts) · [Anil-matcha/Awesome-GPT-Image-2-API-Prompts](https://github.com/Anil-matcha/Awesome-GPT-Image-2-API-Prompts) · [aimikoda/nano-banana-pro-prompts](https://github.com/aimikoda/nano-banana-pro-prompts) · [cuigh/awesome-nano-banana-prompts](https://github.com/cuigh/awesome-nano-banana-prompts) · [cliprise/awesome-nano-banana-pro-prompts](https://github.com/cliprise/awesome-nano-banana-pro-prompts) · [flaqai/awesome-nano-banana-prompts](https://github.com/flaqai/awesome-nano-banana-prompts) · [LeaddeOpenLab/awesome-prompts-nano-banana](https://github.com/LeaddeOpenLab/awesome-prompts-nano-banana) · bonus [Wence412/Prompt-Packs-library](https://github.com/Wence412/Prompt-Packs-library).
+
+**Round three — 64 repos surfaced, 54 relevant, 14 technique sources** (full inventory with stars in
+[`docs/repositories.md`](docs/repositories.md)): freestylefly/awesome-gpt-image-2 · Ethanxwang/tvc-director ·
+smixs/visual-skills · designrique/ai-graphic-design-skill · luckdvr/photo-riso-poster · VigoZhao/AI-Visual-Prompt-Cookbook ·
+tenfoldmarc/meta-ads-generator-skill · cliprise/awesome-ai-ugc-video-prompts · lzs0594/dreamy-motion-editorial ·
+Yunwuxin-666/Wuxin-Film-Skill · lidge-jun/design-isms · gpt-image2/awesome-gptimage2-prompts ·
+YouMind-OpenLab/awesome-nano-banana-pro-prompts · wuyoscar/GPT-Image2-Skill.
 
 Full licence texts in `skills/image-prompt/LICENSES/`. This repo's own glue — the gate/block
 fusion, the five-mode routing, the verification loop, the corpus search, and the master file — is MIT.

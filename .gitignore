@@ -3,3 +3,19 @@ skills/image-prompt/references/corpus/*.ndjson.gz
 skills/image-prompt/references/corpus/categories.json
 *.zip
 .DS_Store
+
+# python
+__pycache__/
+*.py[cod]
+.venv/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+*.swp
+.vscode/
+.idea/
+
+# build output — the zip is a release asset, not source (see CHANGELOG 4.2.0)
+dist/
+build/
