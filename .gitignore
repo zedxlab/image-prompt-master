@@ -1,0 +1,5 @@
+# third-party prompt corpora — fetched on demand via scripts/fetch-corpus.sh
+skills/image-prompt/references/corpus/*.ndjson.gz
+skills/image-prompt/references/corpus/categories.json
+*.zip
+.DS_Store
