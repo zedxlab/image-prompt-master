@@ -184,6 +184,26 @@ def main(root="."):
         else:
             check(False, "CHANGELOG.md present", "missing")
 
+    # the linter is the only gate on the skill's OUTPUT — its blocking rules must exist
+    lp = root / "scripts" / "lint-prompt.py"
+    gates = ["strings ledger", "detail budget", "type combo", "negatives present"]
+    ok_all &= check(lp.exists() and all(g in lp.read_text() for g in gates),
+                    "prompt linter with its blocking gates", "scripts/lint-prompt.py")
+
+    # docs must never hardcode counts that drift as the skill grows
+    stale = []
+    for f in ["README.md", "AGENTS.md", "adapters/README.md", "adapters/claude-code.md", "adapters/cursor.md"]:
+        fp = root / f
+        if not fp.exists():
+            continue
+        t2 = fp.read_text()
+        for pat in [r"\b17/17\b", r"\b32/32\b", r"\b46 checks\b", r"\b\d+ references answers\b",
+                    r"\b(?:22|24) (?:files|references)\b"]:
+            m = re.search(pat, t2)
+            if m:
+                stale.append(f"{f}:{m.group(0)}")
+    ok_all &= check(not stale, "no hardcoded counts in docs", ", ".join(stale) or "clean")
+
     ok_all &= check((root / "scripts" / "install.sh").exists(), "installer present", "scripts/install.sh")
 
     width = max(len(l) for _, l, _ in results)

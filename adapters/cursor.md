@@ -24,5 +24,5 @@ Never send a bare user prompt to an image model; enhance it first.
 (the common choice) or `$IMAGE_API_URL`. Otherwise prompt-only mode, and say so.
 
 **Keep the references local** — Cursor reads files eagerly, so leave `references/` where it is and
-reference it by path rather than pasting 22 files into context. The master file names exactly which
+reference it by path rather than pasting every reference into context. The master file names exactly which
 reference each request needs.

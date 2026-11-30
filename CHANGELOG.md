@@ -6,7 +6,25 @@ frontmatter disagree.
 
 ---
 
-## 4.5.0 — 2026-11-29 · type combos
+## 4.6.0 — 2026-11-30 · the gate on the output
+
+Fifty-nine checks watched the skill's own text and none watched a prompt. That is the gap this closes.
+
+- **`scripts/lint-prompt.py`** — lints a *finished prompt* before a render is spent. Blocking: unquoted strings, fewer
+  than five negatives, no detail-budget line, a single-family type combo, `(1)…(16)` element lists, hype words, and
+  unproven claims printed as fact. Warnings: hex count out of 3–7, no percentages or ratio, missing negative tail, no
+  lens/aperture/K on a photographic prompt, over 340 words, no "flat / no mockup" for a flat artefact.
+  Scores 0–100 and exits 1 on a blocking failure, so it can sit in CI.
+- **Plate mode.** A render that deliberately carries no glyphs ("typeset in post") is judged on geometry, not on type —
+  the workflow that made the poster with the exact strings possible is now a first-class citizen.
+- **`examples/prompts/`** — two prompts that pass the gate, one poster (combo #2) and one product ad (combo #1).
+- **Docs stop lying.** README, AGENTS.md and the three adapters hardcoded "17/17", "46 checks", "32/32", "22 files" and
+  "24 references" — numbers that were wrong for two versions. They now print the real count, and the validator **fails
+  if a hardcoded count reappears**. Total: 59 checks.
+- Regression finding: the linter flags two of our own delivered poster prompts for running one type family. They were
+  written before the combo law existed; the finding stands rather than being smoothed over.
+
+## 4.5.0 — 2026-11-30 · type combos
 
 The old rule said "two families, and one is fine for UI/editorial", which in practice produced one grotesque at four
 sizes across a whole shelf of work. That is not typography, it is a wireframe with words.

@@ -44,7 +44,7 @@ Both examples above were rendered **first pass, no retries**, straight from the 
 | **The ink budget** | one dominant plate, one narrowly assigned accent; grey is a halftone plate, not a gradient; the paper stock counts as a hex. | `mono-color-skill` |
 | **Evidence ledger** | ad copy may only say what the brief can prove. Claims tier as *proven / soft / banned* before writing; a banned claim leaves the brief instead of being softened into the prompt. | `ecommerce-visual-copywriting-skill` · `product-shots` |
 | **Reverse checks** | leak check, ten-dimension style fingerprint, root-cause repair (change the 1–2 sentences that caused the miss, keep the rest). | `image-prompt-reverse` |
-| **Retrieval** | `python3 scripts/find.py riso` → top three *sections* with line numbers, instead of loading 24 files. | `nano-banana-pro-prompts-recommend` |
+| **Retrieval** | `python3 scripts/find.py riso` → top three *sections* with line numbers, instead of loading the whole library. | `nano-banana-pro-prompts-recommend` |
 
 Full reasoning per release: [`CHANGELOG.md`](CHANGELOG.md). Sources, and what each contributed:
 [`docs/repositories.md`](docs/repositories.md) round five.
@@ -61,10 +61,21 @@ Full reasoning per release: [`CHANGELOG.md`](CHANGELOG.md). Sources, and what ea
 | **Style** | "help me with the style" | 15-look menu → full build |
 
 ```bash
-python3 scripts/find.py riso                         # which of the 24 references answers this?
+python3 scripts/find.py riso                         # which reference answers this? (prints the real count)
 python3 scripts/find.py --list                       # one line per reference
-python3 scripts/validate-skill.py                    # 46 checks, spec + doctrine
+python3 scripts/validate-skill.py                    # spec + doctrine checks; the count is printed
 ./scripts/install.sh --agent codex                   # or claude-code / openclaude / cursor / gemini
+
+**The gate that was missing.** The validator checks the skill; `lint-prompt.py` checks the skill's *output*. Run it on a
+finished prompt before you spend a render: it blocks unquoted strings, missing negatives, a missing detail-budget line, a
+single-family type combo, numbered element lists, hype words and unproven claims — and it knows what a text-free plate is.
+Two prompts that score clean are in `examples/prompts/`.
+
+```bash
+python3 scripts/lint-prompt.py examples/prompts/01-gig-poster.md    # PASS 88/100
+echo "a soap ad, green, best quality, 8k" | python3 scripts/lint-prompt.py -   # FAIL 0/100
+```
+
 ```
 
 ## Two things this skill does that most prompt libraries don't
@@ -150,7 +161,7 @@ file names every reference it expects.
 
 ```bash
 python3 scripts/validate-skill.py .
-# 32/32 checks passed — frontmatter spec, plugin manifest, AGENTS.md sections,
+# all checks passed, count printed — frontmatter spec, plugin manifest, AGENTS.md sections,
 # 7 referenced paths, 6 adapters, installer present
 ```
 

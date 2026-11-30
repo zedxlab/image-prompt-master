@@ -18,7 +18,7 @@ reads `SKILL.md` or `AGENTS.md`.** Per-agent paths in `adapters/`.
 ```bash
 git clone https://github.com/zedxlab/image-prompt-master.git
 cd image-prompt-master
-python3 scripts/validate-skill.py .        # expect: 17/17 checks passed
+python3 scripts/validate-skill.py .        # expect: all checks passed (count printed)
 ```
 
 **Step 2 — install the skill where your runtime looks for skills.**
@@ -210,7 +210,7 @@ If any probe comes out as a bare prompt, you have not adopted the skill. Go back
 ```
 AGENTS.md                        ← this file: bootstrap + standing rule
 skills/image-prompt/SKILL.md     ← the master (modes, gates, workflow, verify loop)
-skills/image-prompt/references/  ← 22 files; the master names every one it expects
+skills/image-prompt/references/  ← every file the master names, and no more
   preflight-brief.md             ← Gate 0: fetch a real brand, sample it, brief it
   taxonomy.md                    ← 8 dimensions → 54 categories, each with its lever words
   escalation.md                  ← 15 moves, 6 passes, scoring: ordinary → extraordinary

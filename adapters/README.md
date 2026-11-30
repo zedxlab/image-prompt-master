@@ -17,7 +17,7 @@ adapter below installs the same tree from `skills/image-prompt/`; none of them f
 Every adapter is a variation on the same sequence — it is spelled out in full in
 [`../AGENTS.md`](../AGENTS.md):
 
-1. clone + `python3 scripts/validate-skill.py .` (expect 17/17)
+1. clone + `python3 scripts/validate-skill.py .` (expect all checks passed)
 2. install the tree where your runtime looks for skills
 3. bind an image tool — native → MCP → HTTP (`$IMAGE_API_URL`) → CLI → prompt-only
 4. record the binding in `.image-prompt-adapter.md` so the next session reuses it

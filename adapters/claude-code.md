@@ -19,7 +19,7 @@ Or as a plugin, which also gets you updates:
 **Loads automatically** from the frontmatter `description` (724 chars, spec max 1024). Force it with
 `/image-prompt`, or just ask for a poster/ad/UI and it should fire on its own.
 
-**Verify:** `python3 scripts/validate-skill.py .` → 17/17.
+**Verify:** `python3 scripts/validate-skill.py .` → all checks passed.
 
 **Notes** — Claude Code has a native image tool, so priority 1 in the AGENTS.md binding ladder usually
 applies: render directly, no API key needed. `allowed-tools: Read Write Edit Bash WebFetch WebSearch`
