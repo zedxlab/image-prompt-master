@@ -91,6 +91,9 @@ Concretely:
   detail), never against it with irony or concept. Asked for "a cute cat" and delivering a contemptuous
   editorial portrait is a miss, however well made. Test: read your prompt back and name its affect; if it
   isn't the human's word, rewrite before rendering.
+- **Use the fast lane for ordinary briefs.** `python3 scripts/intake.py "<brief>" --prompt --text "A" "B" --lint`
+  returns a finished, lint-clean prompt plus its verdict in ~0.1 s. Edit it before rendering; the compiled palette is a
+  starting point, never a substitute for the subject.
 - **Commit to a type combo, not a font.** Two or three families in named roles (display · deck · body · label · accent)
   with a named contrast axis — pick a numbered combo from `skills/image-prompt/references/type-system.md` §2. One family
   across the artefact needs a written reason. Two roles may not share family, weight and case. Exactly one highlight from

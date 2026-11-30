@@ -6,6 +6,22 @@ frontmatter disagree.
 
 ---
 
+## 4.7.0 — 2026-11-30 · the fast lane
+
+Speed was never in the render. It was in the writing, so the writing became a compiler.
+
+- **`intake.py --prompt`** assembles a finished prompt from the brief — opening, register and element count, palette
+  with jobs, unnumbered elements, type combo, highlight, quoted strings, detail-budget line, negatives — in **~0.1 s**,
+  and `--lint` prints the verdict in the same call.
+- **`--batch briefs.txt --out prompts.md`** compiles a whole set: six briefs in **71 ms**, all six lint-clean.
+- **`SUBJECTS`** — subject-level vocabulary and palettes for ten common products (sneaker, kettle, attar, soap, coffee,
+  book, burger, phone, candle, camera). The genre row alone was producing brass-kettle colours for a sneaker.
+- **Copy furniture is filtered out** of compiled prompts: "claim-lite copy", "CTA", "legal line" are how invented text
+  gets in.
+- **`IP_TAIL`** is now standard in every compiled prompt after a real render came back with a swoosh-like mark on the
+  shoe. A trademark on the product is a Floor violation, not a detail.
+- **Law 17** and the AGENTS.md rule. Validator 59/59.
+
 ## 4.6.0 — 2026-11-30 · the gate on the output
 
 Fifty-nine checks watched the skill's own text and none watched a prompt. That is the gap this closes.

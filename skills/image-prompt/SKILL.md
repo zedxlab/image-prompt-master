@@ -208,6 +208,10 @@ Full table, with what each gate protects: `references/protocol.md` § Tiers.
     may never share family *and* weight *and* case: that is the AI look in typography. Exactly one highlight from the
     ladder — scale jump, accent colour, isolation, weight contrast, rule, spot finish — never two techniques on one
     element, never a second accent.
+17. **Fast lane when the brief is ordinary.** `bash scripts/intake.py "<brief>" --prompt --text "A" "B" --lint`
+    compiles a finished prompt in about a tenth of a second and lints it in the same call. Reach for it when the
+    subject has vocabulary in `scripts/intake.py` (`SUBJECTS`); read and edit the output before rendering, and never
+    let the compiled palette stand in for a subject you know. The lane saves writing time, not judgment.
 16. **Intake before writing.** If the brief arrives as a loose prompt, run `bash scripts/intake.py "<prompt>" --refs 3` first: it keeps the
     user's keywords, modifies each into a rendering instruction, picks the register and the element vocabulary,
     names the type system and the highlight, and returns related local images from `references/ref-index.json`
